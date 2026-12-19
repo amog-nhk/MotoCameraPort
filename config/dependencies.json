@@ -1,0 +1,2796 @@
+{
+  "package": "com.motorola.camera5",
+  "version": "10.0.44.46",
+  "version_code": 10004446,
+  "min_sdk": 35,
+  "target_sdk": 35,
+  "abi": "arm64-v8a",
+  "extract_native_libs": true,
+  "certificate_sha256": "be8804a55e9045a580d204979f6efb15c058731aa1021b78c046feab8ae76a26",
+  "java": {
+    "com.motorola.motosignature": {
+      "required": true,
+      "candidates": [
+        "/system/framework/com.motorola.motosignature.jar"
+      ],
+      "class_count": 1,
+      "external_dex_types": []
+    },
+    "moto-settings": {
+      "required": false,
+      "candidates": [
+        "/system/framework/moto-settings.jar"
+      ],
+      "class_count": 12,
+      "external_dex_types": []
+    },
+    "moto-core_services": {
+      "required": false,
+      "candidates": [
+        "/system/framework/moto-core_services.jar"
+      ],
+      "class_count": 330,
+      "external_dex_types": []
+    },
+    "androidx.window.extensions": {
+      "required": false,
+      "candidates": [
+        "/system_ext/framework/androidx.window.extensions.jar"
+      ],
+      "class_count": 256,
+      "external_dex_types": [
+        "Landroidx/window/extensions/WindowExtensions;",
+        "Landroidx/window/extensions/WindowExtensionsProvider;",
+        "Landroidx/window/extensions/area/ExtensionWindowAreaPresentation;",
+        "Landroidx/window/extensions/core/util/function/Consumer;",
+        "Landroidx/window/extensions/core/util/function/Function;",
+        "Landroidx/window/extensions/core/util/function/Predicate;",
+        "Landroidx/window/extensions/layout/DisplayFeature;",
+        "Landroidx/window/extensions/layout/FoldingFeature;",
+        "Landroidx/window/extensions/layout/WindowLayoutComponent;",
+        "Landroidx/window/extensions/layout/WindowLayoutInfo;"
+      ]
+    },
+    "androidx.window.sidecar": {
+      "required": false,
+      "candidates": [
+        "/system_ext/framework/androidx.window.sidecar.jar"
+      ],
+      "class_count": 276,
+      "external_dex_types": [
+        "Landroidx/window/extensions/WindowExtensions;",
+        "Landroidx/window/extensions/WindowExtensionsProvider;",
+        "Landroidx/window/extensions/area/ExtensionWindowAreaPresentation;",
+        "Landroidx/window/extensions/core/util/function/Consumer;",
+        "Landroidx/window/extensions/core/util/function/Function;",
+        "Landroidx/window/extensions/core/util/function/Predicate;",
+        "Landroidx/window/extensions/layout/DisplayFeature;",
+        "Landroidx/window/extensions/layout/FoldingFeature;",
+        "Landroidx/window/extensions/layout/WindowLayoutComponent;",
+        "Landroidx/window/extensions/layout/WindowLayoutInfo;",
+        "Landroidx/window/sidecar/SidecarDeviceState;",
+        "Landroidx/window/sidecar/SidecarDisplayFeature;",
+        "Landroidx/window/sidecar/SidecarInterface$SidecarCallback;",
+        "Landroidx/window/sidecar/SidecarInterface;",
+        "Landroidx/window/sidecar/SidecarProvider;",
+        "Landroidx/window/sidecar/SidecarWindowLayoutInfo;"
+      ]
+    }
+  },
+  "other_motorola_dex_types": [],
+  "permissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.CAMERA",
+    "android.permission.DISABLE_KEYGUARD",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_CAMERA",
+    "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.START_ACTIVITIES_FROM_BACKGROUND",
+    "android.permission.STOP_APP_SWITCHES",
+    "android.permission.WAKE_LOCK",
+    "android.permission.VIBRATE",
+    "android.permission.WRITE_SETTINGS",
+    "android.permission.WRITE_SECURE_SETTINGS",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.CHANGE_WIFI_STATE",
+    "android.permission.INTERNET",
+    "android.permission.HIGH_SAMPLING_RATE_SENSORS",
+    "com.motorola.camera.permission.CONTROL_CAMERA",
+    "com.motorola.permission.ACCESS_CHECKIN",
+    "com.motorola.permission.GET_ZEN_MODE_CONFIG",
+    "com.motorola.permission.SET_ZEN_MODE_CONFIG",
+    "android.permission.KILL_BACKGROUND_PROCESSES",
+    "android.permission.ACCESS_NOTIFICATION_POLICY",
+    "com.motorola.permission.MANAGE_NOTIFICATIONS",
+    "com.motorola.hardware.ACCESS_CLI",
+    "com.motorola.imagertuning.content.ACCESS",
+    "com.motorola.permission.WRITE_SECURE_SETTINGS",
+    "com.motorola.permission.mobiledesktop.rdp",
+    "com.motorola.ccc.notification.READ_NOTIFICATIONS",
+    "com.motorola.permission.ACCESS_MOT_IMAGER",
+    "com.motorola.permission.CONTROL_DISPLAY_BRIGHTNESS",
+    "com.motorola.permission.ACCESS_APUSYS",
+    "com.motorola.camera.permission.CAMERA_STATE",
+    "com.motorola.camera.ai.colortone.PERMISSION_ACCESS_PROVIDER",
+    "com.motorola.camera.permission.COLOR_TONE_TRAINING_STATE",
+    "com.motorola.camera5.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.READ_EXTERNAL_STORAGE"
+  ],
+  "companion_definitions": {
+    "MotoSignatureApp": [
+      "com.motorola.hardware.ACCESS_CLI",
+      "com.motorola.permission.ACCESS_APUSYS",
+      "com.motorola.permission.ACCESS_CHECKIN",
+      "com.motorola.permission.ACCESS_MOT_IMAGER",
+      "com.motorola.permission.CONTROL_DISPLAY_BRIGHTNESS",
+      "com.motorola.permission.GET_ZEN_MODE_CONFIG",
+      "com.motorola.permission.MANAGE_NOTIFICATIONS",
+      "com.motorola.permission.SET_ZEN_MODE_CONFIG"
+    ],
+    "MotoSignature2App": [],
+    "MotColorTone": [
+      "com.motorola.camera.ai.colortone.PERMISSION_ACCESS_PROVIDER",
+      "com.motorola.camera.permission.CAMERA_STATE"
+    ]
+  },
+  "privapp_allowlist": [
+    "android.permission.STOP_APP_SWITCHES",
+    "android.permission.WRITE_SECURE_SETTINGS",
+    "android.permission.START_ACTIVITIES_FROM_BACKGROUND"
+  ],
+  "jni": {
+    "libAncHumanSegFigureFusion-jni.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv3.so",
+        "libandroid.so",
+        "libc.so",
+        "libdl.so",
+        "libjnigraphics.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libAncHumanSegFigureFusion-jni.so",
+      "sha256": "eaa572738148b15ecfee1ea5bee46d85c92933d805ad52bd6e54158af9b63fb9",
+      "size": 321824,
+      "member": "lib/arm64-v8a/libAncHumanSegFigureFusion-jni.so",
+      "compression": 0
+    },
+    "libMagicClean.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc.so",
+        "libdl.so",
+        "libjnigraphics.so",
+        "liblog.so",
+        "libm.so",
+        "libtensorflowlite_gpu_jni.so",
+        "libtensorflowlite_jni.so",
+        "libz.so"
+      ],
+      "soname": "libMagicClean.so",
+      "sha256": "7a613e021cced7100987197670fa89df1a42a9fa4d8cce6f5aca777b3d653bf6",
+      "size": 7810368,
+      "member": "lib/arm64-v8a/libMagicClean.so",
+      "compression": 0
+    },
+    "libNvBeautySdkCoreV2.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmediandk.so",
+        "libz.so"
+      ],
+      "soname": "libNvBeautySdkCoreV2.so",
+      "sha256": "1bf033d30bb2bf9918e33a4f660e0a4b3075264a828136e8e12c054cb3247728",
+      "size": 9606536,
+      "member": "lib/arm64-v8a/libNvBeautySdkCoreV2.so",
+      "compression": 0
+    },
+    "libNvEffectSdkCore.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libandroid.so",
+        "libc.so",
+        "libdl.so",
+        "libjnigraphics.so",
+        "liblog.so",
+        "libm.so",
+        "libz.so"
+      ],
+      "soname": "libNvEffectSdkCore.so",
+      "sha256": "3637e738bf30feb1c4f826ae2cbdd76fb4452aef093fac9eb6809fab02c751b9",
+      "size": 8642040,
+      "member": "lib/arm64-v8a/libNvEffectSdkCore.so",
+      "compression": 0
+    },
+    "libaiscenedetection.arcsoft_sd7750.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libaiscenedetection.arcsoft.so",
+      "sha256": "d63ee8722d46136ef1e1ee521bec077be2794d8b505d4f5307f9599554849805",
+      "size": 14352920,
+      "member": "lib/arm64-v8a/libaiscenedetection.arcsoft_sd7750.so",
+      "compression": 0
+    },
+    "libandroidx.graphics.path.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libandroidx.graphics.path.so",
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "size": 10096,
+      "member": "lib/arm64-v8a/libandroidx.graphics.path.so",
+      "compression": 0
+    },
+    "libarcsoft_singlecam_bokeh_7750.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_singlecam_bokeh.so",
+      "sha256": "fb6985cd436e2f7570778a20b01eb7669b9fe6e7de1125f78ee33df2d0f12ef6",
+      "size": 30031592,
+      "member": "lib/arm64-v8a/libarcsoft_singlecam_bokeh_7750.so",
+      "compression": 0
+    },
+    "libarcsoft_tfs_grf_7750.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_grf.so",
+      "sha256": "4e3ed95461058abea517ab8eb5302cdc12947cbfdf7e1ed1faa886f51a313b50",
+      "size": 244984,
+      "member": "lib/arm64-v8a/libarcsoft_tfs_grf_7750.so",
+      "compression": 0
+    },
+    "libarcsoft_turbo_hdr_detection_ev_7750.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_turbo_hdr_detection.so",
+      "sha256": "bbedab157bcb07e5cc7a13c9b7c4d6ced8b72d08f414b603f4e4124b405fd875",
+      "size": 239744,
+      "member": "lib/arm64-v8a/libarcsoft_turbo_hdr_detection_ev_7750.so",
+      "compression": 0
+    },
+    "libarcsoft_turbo_hdr_detection_simple_7750.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_hdrd_motiondetection.so",
+      "sha256": "8500b2be3e3784a1c345ea5db786acb1cb9eca65429fa6574c8971974757f265",
+      "size": 1583840,
+      "member": "lib/arm64-v8a/libarcsoft_turbo_hdr_detection_simple_7750.so",
+      "compression": 0
+    },
+    "libas-stellar-track.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libas-stellar-track.so",
+      "sha256": "7672b576e134ed21212c25fce2e33bfe98d12fd9b33cff91a38d34e5f10f2ef4",
+      "size": 37664,
+      "member": "lib/arm64-v8a/libas-stellar-track.so",
+      "compression": 0
+    },
+    "libas-super-slow-motion.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++_shared.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libas-super-slow-motion.so",
+      "sha256": "bc20d876685a9cbc94568ab48269d1f41007a988e95b876567ba2cbeaf459405",
+      "size": 30520,
+      "member": "lib/arm64-v8a/libas-super-slow-motion.so",
+      "compression": 0
+    },
+    "libbarhopper_v3.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libjnigraphics.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libbarhopper_v3.so",
+      "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1",
+      "size": 4946720,
+      "member": "lib/arm64-v8a/libbarhopper_v3.so",
+      "compression": 0
+    },
+    "libbg-postproc-jni.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjnigraphics.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so",
+        "libpostproc-transfer-data.so",
+        "libultrahdr.so"
+      ],
+      "soname": "libbg-postproc-jni.so",
+      "sha256": "333807b2088900ad23bbda01c132910d97fd05868ff1d4efa5dec56be2446000",
+      "size": 3846016,
+      "member": "lib/arm64-v8a/libbg-postproc-jni.so",
+      "compression": 0
+    },
+    "libc++.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libc++.so",
+      "sha256": "794eb8fafd7be35da3725e9ec0b15189c6f4f2544f5b78afd8a647dde5b69195",
+      "size": 1083168,
+      "member": "lib/arm64-v8a/libc++.so",
+      "compression": 0
+    },
+    "libc++_shared.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libc++_shared.so",
+      "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4",
+      "size": 1292904,
+      "member": "lib/arm64-v8a/libc++_shared.so",
+      "compression": 0
+    },
+    "libcamerax_extension_jni.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjnigraphics.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libcamerax_extension_jni.so",
+      "sha256": "01296e6b093edce2e5fa8e61cb3120d0ee66f91e0f5c9804deca1b8906d63cfe",
+      "size": 411376,
+      "member": "lib/arm64-v8a/libcamerax_extension_jni.so",
+      "compression": 0
+    },
+    "libdoc-util.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libdoc-util.so",
+      "sha256": "c742a26a3f083373d42d7963739717a4c468d0a995923bd1b29029cd0c7d419c",
+      "size": 30872,
+      "member": "lib/arm64-v8a/libdoc-util.so",
+      "compression": 0
+    },
+    "libdynamic_depth.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++_shared.so",
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libdynamic_depth.so",
+      "sha256": "d19bd6716710aaaa95c3b1e29d20c85f59e19589f6856ddbb3bcf8cdbed2c916",
+      "size": 2910312,
+      "member": "lib/arm64-v8a/libdynamic_depth.so",
+      "compression": 0
+    },
+    "libfoundation.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++_shared.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libfoundation.so",
+      "sha256": "d5c613d77094ed6a79cdde7b9282da1fe2999d3246085e1dea29348111e2ad54",
+      "size": 149112,
+      "member": "lib/arm64-v8a/libfoundation.so",
+      "compression": 0
+    },
+    "libgg-dynamic_depth.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++_shared.so",
+        "libc.so",
+        "libdl.so",
+        "libdynamic_depth.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libgg-dynamic_depth.so",
+      "sha256": "b5dd978e32febbaea7a7ff5d4f005b16c306798ba54d4fd161235524b8e03de4",
+      "size": 20408,
+      "member": "lib/arm64-v8a/libgg-dynamic_depth.so",
+      "compression": 0
+    },
+    "libgg-tensorflow-lite.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so",
+        "libtensorflowlite.so"
+      ],
+      "soname": "libgg-tensorflow-lite.so",
+      "sha256": "5dd8164041dd6a5bf17e732d2ddaf7deafa703928f67a117ad9a0c93c3491397",
+      "size": 134744,
+      "member": "lib/arm64-v8a/libgg-tensorflow-lite.so",
+      "compression": 0
+    },
+    "libgif.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libgif.so",
+      "sha256": "73565ba6fd7959d7de6283f2fe9662a79fe1822fd4449f4ab839f92dac294fa7",
+      "size": 42848,
+      "member": "lib/arm64-v8a/libgif.so",
+      "compression": 0
+    },
+    "libglimageioV2.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libz.so"
+      ],
+      "soname": "libglimageioV2.so",
+      "sha256": "919cfe41406d1d13776a8774e80cde7b987a8acd1294e6f2dbad42e38c8d59aa",
+      "size": 1069976,
+      "member": "lib/arm64-v8a/libglimageioV2.so",
+      "compression": 0
+    },
+    "libjpeg.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libjpeg.so",
+      "sha256": "b1d46fea9e7bc102b2fd56471bef7075dd8aa481a90b1f7359267a3db4279f6c",
+      "size": 292784,
+      "member": "lib/arm64-v8a/libjpeg.so",
+      "compression": 0
+    },
+    "libmcf-base.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libmcf-base.so",
+      "sha256": "d0091c2faeae9e4e459b1b09307f0179284b03a9d10d3b9fa2b0fad768d6c7c3",
+      "size": 1301128,
+      "member": "lib/arm64-v8a/libmcf-base.so",
+      "compression": 0
+    },
+    "libmcf-jni.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjnigraphics.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so",
+        "libpostproc-transfer-data.so",
+        "libultrahdr.so"
+      ],
+      "soname": "libmcf-jni.so",
+      "sha256": "12d2e52eef235c996fc7456dd59b9ecda4bdf4549d0e110f1abc197f75885fab",
+      "size": 10326112,
+      "member": "lib/arm64-v8a/libmcf-jni.so",
+      "compression": 0
+    },
+    "libmcf-stand-alone-sm.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libmcf-stand-alone-sm.so",
+      "sha256": "aeb6f2d832a470af9800b6e8ae562379667fbbc86326e177d4d688b748cb49bc",
+      "size": 54856,
+      "member": "lib/arm64-v8a/libmcf-stand-alone-sm.so",
+      "compression": 0
+    },
+    "libmeishe-nv-effects-thumbnails.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjnigraphics.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libmeishe-nv-effects-thumbnails.so",
+      "sha256": "7eb090db4c79c810e4f5c8d98d9e7849aba7b532c576447c2ce14e47f1024c9f",
+      "size": 138752,
+      "member": "lib/arm64-v8a/libmeishe-nv-effects-thumbnails.so",
+      "compression": 0
+    },
+    "libmoondetection.arcsoft_7750.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libmoondetection.arcsoft.so",
+      "sha256": "1a50d0644a64a20ab7e94ba5848c67ce34de0b200aa1127b200c3c798d040f96",
+      "size": 18887112,
+      "member": "lib/arm64-v8a/libmoondetection.arcsoft_7750.so",
+      "compression": 0
+    },
+    "libmorpho_panorama_gp3.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv3.so",
+        "libc.so",
+        "libdl.so",
+        "libjnigraphics.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libmorpho_panorama_gp3.so",
+      "sha256": "8b72e6a6f70b1d87d0d1aa87921fb8554b735dae7b90c52e47908f6f5906314f",
+      "size": 2860272,
+      "member": "lib/arm64-v8a/libmorpho_panorama_gp3.so",
+      "compression": 0
+    },
+    "libmorpho_panorama_gp3_core.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libmorpho_panorama_gp3_core.so",
+      "sha256": "cfd555727ccd50f7043979e6edad8443d3e3f9b786454c96921afd6a9d6d7d8a",
+      "size": 5754384,
+      "member": "lib/arm64-v8a/libmorpho_panorama_gp3_core.so",
+      "compression": 0
+    },
+    "libmorpho_sensor_fusion.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libmorpho_sensor_fusion.so",
+      "sha256": "0ed734f617622bc43c3c0d51a5a359c970f5048ebea139ccb3dffed3d43674ec",
+      "size": 85104,
+      "member": "lib/arm64-v8a/libmorpho_sensor_fusion.so",
+      "compression": 0
+    },
+    "libmot-util.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjnigraphics.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libmot-util.so",
+      "sha256": "942b44e2b31f048decf93e9dfdfb0ffb28ee8f8dad1ccd59c1bbb98b2f0cee62",
+      "size": 57696,
+      "member": "lib/arm64-v8a/libmot-util.so",
+      "compression": 0
+    },
+    "libmpbase.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so"
+      ],
+      "soname": "libmpbase.so",
+      "sha256": "53612aaf7ddd986ebd3f5160bc330a46d074b3978a80ba3b264624b8b901ca58",
+      "size": 67272,
+      "member": "lib/arm64-v8a/libmpbase.so",
+      "compression": 0
+    },
+    "libnativebeautyrendererV2.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libNvBeautySdkCoreV2.so",
+        "libc.so",
+        "libdl.so",
+        "libglimageioV2.so",
+        "libm.so"
+      ],
+      "soname": "libnativebeautyrendererV2.so",
+      "sha256": "ff5ee8b3fe42481bbd1557be0bf408705fd464c0e93b55591efb7a7672041457",
+      "size": 214496,
+      "member": "lib/arm64-v8a/libnativebeautyrendererV2.so",
+      "compression": 0
+    },
+    "libpostproc-transfer-data.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libpostproc-transfer-data.so",
+      "sha256": "21e316010a4fb5df7af9cddfcb95dc42362378067fc69a7a75c1ac3b1e36677d",
+      "size": 46440,
+      "member": "lib/arm64-v8a/libpostproc-transfer-data.so",
+      "compression": 0
+    },
+    "libqc-snpe.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libSNPE.so",
+        "libandroid.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libcamera2ndk.so",
+        "libdl.so",
+        "libfoundation.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so",
+        "libmcf-base.so",
+        "libmediandk.so",
+        "libnativewindow.so"
+      ],
+      "soname": "libqc-snpe.so",
+      "sha256": "e5028d79d278484e7aec5a4c9dcc6737eda7cb59b81dd3bad0fd12746b5a0640",
+      "size": 127120,
+      "member": "lib/arm64-v8a/libqc-snpe.so",
+      "compression": 0
+    },
+    "libsmart_ppt.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libjnigraphics.so",
+        "liblog.so",
+        "libm.so",
+        "libz.so"
+      ],
+      "soname": "libsmart_ppt.so",
+      "sha256": "6dadf0abb4fc16252333903888ee6f4f6005bd9994606225cfa86ec58dff8578",
+      "size": 5164520,
+      "member": "lib/arm64-v8a/libsmart_ppt.so",
+      "compression": 0
+    },
+    "libtensorflowlite.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libtensorflowlite.so",
+      "sha256": "498ab4c2856c1c51511a031ca7aaff1bb5c179cbee44489e5f4da8521b4d9af3",
+      "size": 4501544,
+      "member": "lib/arm64-v8a/libtensorflowlite.so",
+      "compression": 0
+    },
+    "libtensorflowlite_gpu_delegate.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libtensorflowlite_gpu_delegate.so",
+      "sha256": "5919b3b906cabd3bf5ada3cf1fad6cf06d269d7f0f037b742f8752ea0e033138",
+      "size": 5761720,
+      "member": "lib/arm64-v8a/libtensorflowlite_gpu_delegate.so",
+      "compression": 0
+    },
+    "libtensorflowlite_gpu_jni.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv3.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libtensorflowlite_gpu_jni.so",
+      "sha256": "deb1816376c15c248c539694ecae2dd548e9aa117909a6059c2edafecd55d2e4",
+      "size": 2025848,
+      "member": "lib/arm64-v8a/libtensorflowlite_gpu_jni.so",
+      "compression": 0
+    },
+    "libtensorflowlite_jni.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libtensorflowlite_jni.so",
+      "sha256": "ee651a768008df0da5fd7db20cba23a3f436d60c96f348dfcadd398003b92880",
+      "size": 3549376,
+      "member": "lib/arm64-v8a/libtensorflowlite_jni.so",
+      "compression": 0
+    },
+    "libultrahdr.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libjpeg.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libultrahdr.so",
+      "sha256": "b5d23551568699a4f10b2726ffa96707f596cd52fcdfce4107c5618ace808a4f",
+      "size": 1112112,
+      "member": "lib/arm64-v8a/libultrahdr.so",
+      "compression": 0
+    }
+  },
+  "native_resolution": {
+    "ld-android.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/ld-android.so"
+      ],
+      "listed_in": []
+    },
+    "libAncHumanSegFigureFusion.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libBSTDSLR.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libBSTSWAD.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libEGL.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libglimageioV2.so",
+        "libmorpho_panorama_gp3.so",
+        "libmorpho_panorama_gp3_core.so",
+        "libtensorflowlite_gpu_delegate.so",
+        "libtensorflowlite_gpu_jni.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libEGL.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libGLESv2.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libglimageioV2.so",
+        "libmorpho_panorama_gp3_core.so",
+        "libtensorflowlite_gpu_delegate.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libGLESv2.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libGLESv3.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libmorpho_panorama_gp3.so",
+        "libtensorflowlite_gpu_jni.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libGLESv3.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libOpenCL.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libOpenCL.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libQnnHtp.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libQnnHtp.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libQnnHtpPrepare.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libQnnHtpV73.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libQnnHtpV73Skel.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libQnnHtpV73Stub.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libQnnHtpV73Stub.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libQnnSystem.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/hw/audio/libQnnSystem.so",
+        "/vendor/lib64/libQnnSystem.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libSNPE.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [
+        "libqc-snpe.so"
+      ],
+      "stock_lib64": [
+        "/vendor/lib64/libSNPE.so"
+      ],
+      "listed_in": []
+    },
+    "libSnpeHtpV73Skel.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libSnpeHtpV73Stub.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libSnpeHtpV73Stub.so"
+      ],
+      "listed_in": []
+    },
+    "libSuperSensor_skel.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_hdr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_hdr_adapter_front_main.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_hdr_adapter_raw_sr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_hdr_adapter_rear_main.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_hdr_adapter_rear_uw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_motion_capture.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_motion_capture_adapter_front_main.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_motion_capture_adapter_rear_main.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_motion_capture_adapter_rear_uw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_sn.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_sn_adapter_front_main.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_sn_adapter_rear_main.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_sn_adapter_rear_uw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libanc_sr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libancbase_rt_fusion.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libandroid.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libMagicClean.so",
+        "libNvEffectSdkCore.so",
+        "libas-stellar-track.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libgg-tensorflow-lite.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmot-util.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libandroid.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libapusys.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarc.ion.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarc.ion.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarc_htp_driver_skel.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_portrait_distortion_correction.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_portrait_distortion_correction.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_portrait_super_night_se_raw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_qnnhtp.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [
+        "libarcsoft_singlecam_bokeh_7750.so"
+      ],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_qnnhtp.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_stellartrack.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_super_night_raw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_super_night_se_raw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tf_sr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfp_hdr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfp_motioncapture.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfp_portrait_hdr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfp_portrait_sn.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfp_sn.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfp_sr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_tfs_hdr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_tfs_hdr.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_tfs_motioncapture.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_tfs_motioncapture.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_tfs_portrait_hdr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_tfs_portrait_hdr.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_tfs_portrait_sn.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_tfs_portrait_sn.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_tfs_sn.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_tfs_sn.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_tfs_sr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libarcsoft_tfs_sr.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libarcsoft_turbo_fusion_raw_portrait_super_night.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_turbo_fusion_raw_super_night.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_turbo_hdr_raw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_turbo_hdr_raw_portrait.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libarcsoft_turbo_motion_capture_raw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libbacktrace.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libbase.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/product/lib64/libbase.so",
+        "/system/lib64/libbase.so",
+        "/vendor/lib64/libbase.so"
+      ],
+      "listed_in": []
+    },
+    "libc++.so": {
+      "manifest_optional": true,
+      "bundled": true,
+      "linked_by": [],
+      "stock_lib64": [
+        "/product/lib64/libc++.so",
+        "/system/lib64/libc++.so",
+        "/vendor/lib64/libc++.so"
+      ],
+      "listed_in": []
+    },
+    "libc.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libMagicClean.so",
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libaiscenedetection.arcsoft_sd7750.so",
+        "libandroidx.graphics.path.so",
+        "libarcsoft_singlecam_bokeh_7750.so",
+        "libarcsoft_tfs_grf_7750.so",
+        "libarcsoft_turbo_hdr_detection_ev_7750.so",
+        "libarcsoft_turbo_hdr_detection_simple_7750.so",
+        "libas-stellar-track.so",
+        "libas-super-slow-motion.so",
+        "libbarhopper_v3.so",
+        "libbg-postproc-jni.so",
+        "libc++.so",
+        "libc++_shared.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libdynamic_depth.so",
+        "libfoundation.so",
+        "libgg-dynamic_depth.so",
+        "libgg-tensorflow-lite.so",
+        "libgif.so",
+        "libglimageioV2.so",
+        "libjpeg.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmoondetection.arcsoft_7750.so",
+        "libmorpho_panorama_gp3.so",
+        "libmorpho_panorama_gp3_core.so",
+        "libmorpho_sensor_fusion.so",
+        "libmot-util.so",
+        "libmpbase.so",
+        "libnativebeautyrendererV2.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so",
+        "libsmart_ppt.so",
+        "libtensorflowlite.so",
+        "libtensorflowlite_gpu_delegate.so",
+        "libtensorflowlite_gpu_jni.so",
+        "libtensorflowlite_jni.so",
+        "libultrahdr.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/bootstrap/hwasan/libc.so",
+        "/system/lib64/bootstrap/libc.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libcamera2ndk.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libas-stellar-track.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libgg-tensorflow-lite.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmot-util.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libcamera2ndk.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libcdsprpc.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [
+        "libarcsoft_singlecam_bokeh_7750.so",
+        "libarcsoft_tfs_grf_7750.so"
+      ],
+      "stock_lib64": [
+        "/vendor/lib64/libcdsprpc.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libcgrouprc.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libcgrouprc.so"
+      ],
+      "listed_in": []
+    },
+    "libcutils.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/product/lib64/libcutils.so",
+        "/system/lib64/libcutils.so",
+        "/vendor/lib64/libcutils.so"
+      ],
+      "listed_in": []
+    },
+    "libdeep_raw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libdeep_raw_models.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libdexfile.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libdl.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libMagicClean.so",
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libaiscenedetection.arcsoft_sd7750.so",
+        "libandroidx.graphics.path.so",
+        "libarcsoft_singlecam_bokeh_7750.so",
+        "libarcsoft_tfs_grf_7750.so",
+        "libarcsoft_turbo_hdr_detection_ev_7750.so",
+        "libarcsoft_turbo_hdr_detection_simple_7750.so",
+        "libas-stellar-track.so",
+        "libas-super-slow-motion.so",
+        "libbarhopper_v3.so",
+        "libbg-postproc-jni.so",
+        "libc++.so",
+        "libc++_shared.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libdynamic_depth.so",
+        "libfoundation.so",
+        "libgg-dynamic_depth.so",
+        "libgg-tensorflow-lite.so",
+        "libgif.so",
+        "libglimageioV2.so",
+        "libjpeg.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmoondetection.arcsoft_7750.so",
+        "libmorpho_panorama_gp3.so",
+        "libmorpho_panorama_gp3_core.so",
+        "libmorpho_sensor_fusion.so",
+        "libmot-util.so",
+        "libnativebeautyrendererV2.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so",
+        "libsmart_ppt.so",
+        "libtensorflowlite.so",
+        "libtensorflowlite_gpu_delegate.so",
+        "libtensorflowlite_gpu_jni.so",
+        "libtensorflowlite_jni.so",
+        "libultrahdr.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/bootstrap/libdl.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libdl_android.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/bootstrap/libdl_android.so"
+      ],
+      "listed_in": []
+    },
+    "libdmabufheap.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libdmabufheap.so",
+        "/vendor/lib64/libdmabufheap.so"
+      ],
+      "listed_in": []
+    },
+    "libenginepostproc.moto.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libenginepostproc.moto.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libfastcvopt.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libfastcvopt.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libhardware.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libhardware.so",
+        "/vendor/lib64/libhardware.so"
+      ],
+      "listed_in": []
+    },
+    "libhidlbase.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/product/lib64/libhidlbase.so",
+        "/system/lib64/libhidlbase.so",
+        "/vendor/lib64/libhidlbase.so"
+      ],
+      "listed_in": []
+    },
+    "libion.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libion.so",
+        "/vendor/lib64/libion.so"
+      ],
+      "listed_in": []
+    },
+    "libjnigraphics.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libMagicClean.so",
+        "libNvEffectSdkCore.so",
+        "libbarhopper_v3.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libmcf-jni.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmorpho_panorama_gp3.so",
+        "libmot-util.so",
+        "libsmart_ppt.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libjnigraphics.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libjpeg.so": {
+      "manifest_optional": true,
+      "bundled": true,
+      "linked_by": [
+        "libas-stellar-track.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libgg-tensorflow-lite.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmot-util.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so",
+        "libultrahdr.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libjpeg.so"
+      ],
+      "listed_in": []
+    },
+    "liblog.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libMagicClean.so",
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libaiscenedetection.arcsoft_sd7750.so",
+        "libarcsoft_singlecam_bokeh_7750.so",
+        "libarcsoft_tfs_grf_7750.so",
+        "libarcsoft_turbo_hdr_detection_ev_7750.so",
+        "libarcsoft_turbo_hdr_detection_simple_7750.so",
+        "libas-stellar-track.so",
+        "libas-super-slow-motion.so",
+        "libbarhopper_v3.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libfoundation.so",
+        "libgg-dynamic_depth.so",
+        "libgg-tensorflow-lite.so",
+        "libgif.so",
+        "libglimageioV2.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmoondetection.arcsoft_7750.so",
+        "libmorpho_panorama_gp3.so",
+        "libmorpho_panorama_gp3_core.so",
+        "libmot-util.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so",
+        "libsmart_ppt.so",
+        "libtensorflowlite.so",
+        "libtensorflowlite_gpu_delegate.so",
+        "libtensorflowlite_gpu_jni.so",
+        "libtensorflowlite_jni.so",
+        "libultrahdr.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/liblog.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "liblzma.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/liblzma.so",
+        "/vendor/lib64/liblzma.so"
+      ],
+      "listed_in": []
+    },
+    "libm.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libAncHumanSegFigureFusion-jni.so",
+        "libMagicClean.so",
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libaiscenedetection.arcsoft_sd7750.so",
+        "libandroidx.graphics.path.so",
+        "libarcsoft_singlecam_bokeh_7750.so",
+        "libarcsoft_tfs_grf_7750.so",
+        "libarcsoft_turbo_hdr_detection_ev_7750.so",
+        "libarcsoft_turbo_hdr_detection_simple_7750.so",
+        "libas-stellar-track.so",
+        "libas-super-slow-motion.so",
+        "libbarhopper_v3.so",
+        "libbg-postproc-jni.so",
+        "libc++.so",
+        "libc++_shared.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libdynamic_depth.so",
+        "libfoundation.so",
+        "libgg-dynamic_depth.so",
+        "libgg-tensorflow-lite.so",
+        "libgif.so",
+        "libglimageioV2.so",
+        "libjpeg.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmoondetection.arcsoft_7750.so",
+        "libmorpho_panorama_gp3.so",
+        "libmorpho_panorama_gp3_core.so",
+        "libmorpho_sensor_fusion.so",
+        "libmot-util.so",
+        "libnativebeautyrendererV2.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so",
+        "libsmart_ppt.so",
+        "libtensorflowlite.so",
+        "libtensorflowlite_gpu_delegate.so",
+        "libtensorflowlite_gpu_jni.so",
+        "libtensorflowlite_jni.so",
+        "libultrahdr.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/bootstrap/libm.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libmediandk.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libNvBeautySdkCoreV2.so",
+        "libas-stellar-track.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libgg-tensorflow-lite.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmot-util.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libmediandk.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libmotoispaidlclient.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libmotoisphidlclient.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libmtkperf_client.mtk.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libnativewindow.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libas-stellar-track.so",
+        "libbg-postproc-jni.so",
+        "libcamerax_extension_jni.so",
+        "libdoc-util.so",
+        "libgg-tensorflow-lite.so",
+        "libmcf-base.so",
+        "libmcf-jni.so",
+        "libmcf-stand-alone-sm.so",
+        "libmeishe-nv-effects-thumbnails.so",
+        "libmot-util.so",
+        "libpostproc-transfer-data.so",
+        "libqc-snpe.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libnativewindow.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libneuron_runtime.5.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libneuron_runtime.7.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libneuron_runtime.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libportrait_repair_apu.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libportrait_repair_ppl3_ocl.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libportrait_repair_qnn.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libportrait_repair_qnn.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libprocessgroup.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libprocessgroup.so",
+        "/vendor/lib64/libprocessgroup.so"
+      ],
+      "listed_in": []
+    },
+    "libqti-perfd-client.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libqti-perfd-client.so"
+      ],
+      "listed_in": [
+        "/vendor/etc/public.libraries.txt"
+      ]
+    },
+    "libsdk_sr.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libsdk_sr_2.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libsnpe_loader.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libstdc++.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libstdc++.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "libsuper_airaw.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libsuper_airaw_models.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libunwindstack.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libunwindstack.so",
+        "/vendor/lib64/libunwindstack.so"
+      ],
+      "listed_in": []
+    },
+    "libutils.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/product/lib64/libutils.so",
+        "/system/lib64/libutils.so",
+        "/vendor/lib64/libutils.so"
+      ],
+      "listed_in": []
+    },
+    "libvmmem.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/libvmmem.so"
+      ],
+      "listed_in": []
+    },
+    "libvndksupport.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/system/lib64/libvndksupport.so"
+      ],
+      "listed_in": []
+    },
+    "libvpu.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    },
+    "libworker_pool.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [
+        "/vendor/lib64/rfs/dsp/libworker_pool.so"
+      ],
+      "listed_in": []
+    },
+    "libz.so": {
+      "manifest_optional": false,
+      "bundled": false,
+      "linked_by": [
+        "libMagicClean.so",
+        "libNvBeautySdkCoreV2.so",
+        "libNvEffectSdkCore.so",
+        "libglimageioV2.so",
+        "libsmart_ppt.so"
+      ],
+      "stock_lib64": [
+        "/system/lib64/libz.so",
+        "/vendor/lib64/libz.so"
+      ],
+      "listed_in": [
+        "/system/etc/public.libraries.txt"
+      ]
+    },
+    "vendor.qti.hardware.dsp@1.0.so": {
+      "manifest_optional": true,
+      "bundled": false,
+      "linked_by": [],
+      "stock_lib64": [],
+      "listed_in": []
+    }
+  },
+  "vendor_elf": {
+    "/vendor/lib/rfsa/adsp/libSnpeHtpV73Skel.so": {
+      "arch": "EM_QDSP6",
+      "bits": 32,
+      "needed": [
+        "libc++.so.1",
+        "libc++abi.so.1"
+      ],
+      "soname": "libSnpeHtpV73Skel.so",
+      "sha256": "a564537dafa3e73a23434865f008178e3a8608feb7056d534aadcd3df8c68edf",
+      "size": 9511968
+    },
+    "/vendor/lib64/hw/audio/libQnnSystem.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libQnnSystem.so",
+      "sha256": "5b6cb3bdac4f205120a1b0e76d25378b581c1c385a12331c94552ad7e4fb5e60",
+      "size": 263888
+    },
+    "/vendor/lib64/libOpenCL.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libOpenCL.so",
+      "sha256": "cd35cf1ecbfb2053e45566421aa605f819b69ceb5264706ed4feb15bed0942f9",
+      "size": 87504
+    },
+    "/vendor/lib64/libQnnHtp.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libQnnHtp.so",
+      "sha256": "976c165553748118106773ac3db94f896806c39f49577eb8c95d70c2352bdcb7",
+      "size": 2465168
+    },
+    "/vendor/lib64/libQnnHtpV73Stub.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libQnnHtpV73Stub.so",
+      "sha256": "6811ee3b961f411cd437661fb9ad732a3614a8c4dd7ecca6bab77fdcce892240",
+      "size": 713912
+    },
+    "/vendor/lib64/libQnnSystem.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libQnnSystem.so",
+      "sha256": "57ee2bb5c0042a5bb212e79ab185915b3eba07d469ab09725529210b4a11b84b",
+      "size": 2549880
+    },
+    "/vendor/lib64/libSNPE.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libSNPE.so",
+      "sha256": "2e2e14181624089ed145459b2ed66eb2ed3cc631c3cadf7223fb222b2cc421c8",
+      "size": 19636832
+    },
+    "/vendor/lib64/libSnpeHtpV73Stub.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libSnpeHtpV73Stub.so",
+      "sha256": "50eb56311246efdcded7a90f50eadd1195d669e128cf2405be539f5b4d53bdf0",
+      "size": 713912
+    },
+    "/vendor/lib64/libarc.ion.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libarc.ion.so",
+      "sha256": "42542b1dce8a07b1046ccf8cd244dc333be810501887f5fcc8a6e765aa659208",
+      "size": 467592
+    },
+    "/vendor/lib64/libarcsoft_portrait_distortion_correction.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_portrait_distortion_correction.so",
+      "sha256": "6e5983c761e8580c196d9250a7651db7f21cc7720b349fb1a72e231d4492dd8c",
+      "size": 19700480
+    },
+    "/vendor/lib64/libarcsoft_qnnhtp.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libarcsoft_qnnhtp.so",
+      "sha256": "9922da22c1daa3c2d02a4b3ceb678834171e0b97db4a5c37c343df35b4269288",
+      "size": 112320
+    },
+    "/vendor/lib64/libarcsoft_tfs_hdr.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarc.ion.so",
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_hdr.so",
+      "sha256": "e7b4852a91f8e19ca08d81adc4523170232dcfbdb1d2bc09573ace8ba6293b5c",
+      "size": 116607152
+    },
+    "/vendor/lib64/libarcsoft_tfs_motioncapture.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarc.ion.so",
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_motioncapture.so",
+      "sha256": "f54e17943d127765fbac86b01898d0a4faccf5187b669285e7eef46b62493e47",
+      "size": 116042440
+    },
+    "/vendor/lib64/libarcsoft_tfs_portrait_hdr.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarc.ion.so",
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_portrait_hdr.so",
+      "sha256": "73a578df28b564ffe39a97bb05b89ef17c0adc00f184935a749597f617784e0a",
+      "size": 109155880
+    },
+    "/vendor/lib64/libarcsoft_tfs_portrait_sn.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarc.ion.so",
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_portrait_sn.so",
+      "sha256": "0e7085072c70ab93e43f013be885a6fc729bfff659136466d93762dfee109013",
+      "size": 77382296
+    },
+    "/vendor/lib64/libarcsoft_tfs_sn.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarc.ion.so",
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_sn.so",
+      "sha256": "ecc4dbded050339f423b0bf3f26aad78eb7c86e81c282776c824c04e47fceb49",
+      "size": 85177128
+    },
+    "/vendor/lib64/libarcsoft_tfs_sr.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libarc.ion.so",
+        "libarcsoft_qnnhtp.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libmpbase.so"
+      ],
+      "soname": "libarcsoft_tfs_sr.so",
+      "sha256": "0df8155b18c8636b6fe1cb7836fc3d66614168739dcd7f1b628594e41958da70",
+      "size": 159102272
+    },
+    "/vendor/lib64/libbase.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libbase.so",
+      "sha256": "540f2336f2f4700d03142249dc8c2bf2ad3af1575d5e8154f4bbe630c93aaad2",
+      "size": 218912
+    },
+    "/vendor/lib64/libc++.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libc++.so",
+      "sha256": "794eb8fafd7be35da3725e9ec0b15189c6f4f2544f5b78afd8a647dde5b69195",
+      "size": 1083168
+    },
+    "/vendor/lib64/libcdsprpc.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libdmabufheap.so",
+        "libhardware.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so",
+        "libvmmem.so",
+        "vendor.qti.hardware.dsp-V1-ndk.so"
+      ],
+      "soname": "libcdsprpc.so",
+      "sha256": "3f9a3264c82072ad355dee2d9c5bc09d5f3b577316fd9adbc73756a2ec03b1a4",
+      "size": 497592
+    },
+    "/vendor/lib64/libcutils.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libcutils.so",
+      "sha256": "38a76bd5c82ba297dc67ab028438994894862af7c2b7600526c1b24836d1d4e5",
+      "size": 101800
+    },
+    "/vendor/lib64/libdmabufheap.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libdmabufheap.so",
+      "sha256": "fe52224136574f4bbcb973f73b21a9e1c3993b528f8d0987c037f3e4108ff343",
+      "size": 102352
+    },
+    "/vendor/lib64/libenginepostproc.moto.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libenginepostproc.moto.so",
+      "sha256": "e2ae146000191ae24cbfdfb0225b66cd92d5e83c586c1785a2fffd7b75c3e9c1",
+      "size": 52248
+    },
+    "/vendor/lib64/libfastcvopt.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libcdsprpc.so",
+        "libdl.so",
+        "libdmabufheap.so",
+        "libfastcvdsp_stub.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libfastcvopt.so",
+      "sha256": "2367aa2f82e26c99f3e64fd41e69c36a57717b3506669dd081c2a0080bfc353b",
+      "size": 3713672
+    },
+    "/vendor/lib64/libhardware.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libvndksupport.so"
+      ],
+      "soname": "libhardware.so",
+      "sha256": "e936a3d3388eeba451d9edcd7e43299993a30217fd199bae6ee8917761172929",
+      "size": 35488
+    },
+    "/vendor/lib64/libhidlbase.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so",
+        "libvndksupport.so"
+      ],
+      "soname": "libhidlbase.so",
+      "sha256": "1fea2b5e19e43ff14f883e435fb8c1077b45a1f2e4a878337eee9bbfd1d03083",
+      "size": 660640
+    },
+    "/vendor/lib64/libion.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libion.so",
+      "sha256": "a180b893980ffcd5b5bcff931d67bcfa348077f6caf0a67c62d699302feeb8e6",
+      "size": 51232
+    },
+    "/vendor/lib64/liblzma.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "liblzma.so",
+      "sha256": "36356bbc6711da6487bfaae4c790a811ac293d5de94234d8019c380298ea2baf",
+      "size": 200104
+    },
+    "/vendor/lib64/libportrait_repair_qnn.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libportrait_repair_qnn.so",
+      "sha256": "6af1145034108d4ae36e9023deb46b4f21b23d502586350283e7197d5d1ba005",
+      "size": 14556376
+    },
+    "/vendor/lib64/libprocessgroup.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libcgrouprc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libprocessgroup.so",
+      "sha256": "2e282d10408bae207ed8a440c7f311585e1576a54763ac06efbdf8a56b3f45ee",
+      "size": 367248
+    },
+    "/vendor/lib64/libqti-perfd-client.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so",
+        "vendor.qti.hardware.perf2-V1-ndk.so"
+      ],
+      "soname": "libqti-perfd-client.so",
+      "sha256": "59bd2f2d874c04bae6dc251e939379aaa800b523ba35d2f201feed1bef886a99",
+      "size": 69200
+    },
+    "/vendor/lib64/libunwindstack.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "liblzma.so",
+        "libm.so",
+        "libz.so"
+      ],
+      "soname": "libunwindstack.so",
+      "sha256": "3b7f59a597b2007ad0c1ad61206592a4abb4dd9e7976e196e5e80edba973ae9d",
+      "size": 722864
+    },
+    "/vendor/lib64/libutils.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libvndksupport.so"
+      ],
+      "soname": "libutils.so",
+      "sha256": "0c35e3309797af503de28bd05920e62374699ec110923c3fabb611fcde4f3b9b",
+      "size": 151080
+    },
+    "/vendor/lib64/libvmmem.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "soname": "libvmmem.so",
+      "sha256": "834938f12eeb8828d396acfa980381bad52d85054ecb7bf1f7c29dc41e7cf6d1",
+      "size": 68672
+    },
+    "/vendor/lib64/libz.so": {
+      "arch": "EM_AARCH64",
+      "bits": 64,
+      "needed": [
+        "libc.so",
+        "libdl.so",
+        "libm.so"
+      ],
+      "soname": "libz.so",
+      "sha256": "5950a8383e5ec3a6f0fa556665d0e04ac812c9f0b6325d41acadfcb0d41d0ef3",
+      "size": 133848
+    },
+    "/vendor/lib64/rfs/dsp/libworker_pool.so": {
+      "arch": "EM_QDSP6",
+      "bits": 32,
+      "needed": [
+        "libc.so",
+        "libgcc.so"
+      ],
+      "soname": "libworker_pool.so",
+      "sha256": "4d767e57af5e2b238b2deeb1799724b9d392356cc2f8349cd9bd074eff5a5689",
+      "size": 20856
+    }
+  },
+  "roadstr_assets": {
+    "assets/algo_vendor/beauty_template_ROW/4_roadstr.mslut": "237941259577874c84532aa84c7fc8710e6c8c56c2fd56a3f777dbe0361c3329",
+    "assets/mcf_config_roadstr": "c346f01bf3d87f6c58320f5b11698058184dfd7cecbcaf0a9e232e0e221f69ac",
+    "assets/algo_vendor/beauty_template_PRC/info_new_roadstr.json": "bcfd370760dc401c8d9e686b7c0cd78abe1c80690d771f23b6fe2bb82caad8e2",
+    "assets/algo_vendor/beauty_template_ROW/info_new_roadstr.json": "1cab8a32e3c6073688360a6bcc90f11fe181ba1f8359b468e10bdd7aa2b202c0",
+    "assets/app_feature_roadstr": "1d80cb3edc0c10a749ca5af36f5d063d9f69108780165fee8542197c8a2697b6",
+    "assets/cms_config_roadstr": "99a1a770a85102db293ec8f54e1cec2c5325418e99ab93d1ff4f799f34ca502e",
+    "assets/config_device_roadstr": "7d3bd4fd5c5749a6691570ed8d022dc81638018bbcea7d5d75705e2fa46261be",
+    "assets/iq_config_roadstr": "3fd7b10328f19bde87578f2aaa734cf331639101ef041655c519d9ad1cdb1844",
+    "assets/uhdr/gainmap_tuning_roadstr.json": "fd420a5d0c74e9e0656faf9ba77d9695057f0cc1a5d1d53ee90b79d3bc5e6230"
+  },
+  "camera_types": [
+    "BACK_MAIN",
+    "FRONT_MAIN",
+    "BACK_WIDE",
+    "BACK_MACRO"
+  ],
+  "camera_mapping": [
+    {
+      "sensor-name": [
+        "mot_s5kgnj"
+      ]
+    },
+    {
+      "sensor-name": [
+        "mot_s5kjns"
+      ]
+    },
+    {
+      "sensor-name": [
+        "mot_s5kjns_uw"
+      ]
+    },
+    {
+      "sensor-name": [
+        "mot_s5kjns_uw"
+      ],
+      "sensor-name-override": [
+        "mot_s5kjns_uw_macro"
+      ]
+    }
+  ],
+  "physical_camera_count": 3
+}

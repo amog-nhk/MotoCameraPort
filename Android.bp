@@ -1,0 +1,103 @@
+// Experimental, pinned to the roadstr Android 17 stock input.
+// Keep OEM package, DEX and JNI bytes intact. The device tree owns the HAL.
+soong_namespace {}
+
+python_binary_host {
+    name: "roadstr_verify_snpe",
+    main: "scripts/verify_snpe.py",
+    srcs: ["scripts/verify_snpe.py"],
+}
+
+// Verify the complete input set in the build graph. Pass through the
+// original grant file byte-for-byte, without unpacking or re-signing the APK.
+python_binary_host {
+    name: "roadstr_motocamera_verify_payload",
+    main: "scripts/verify_payload.py",
+    srcs: ["scripts/verify_payload.py"],
+}
+
+genrule {
+    name: "roadstr_motocamera_verified_grants",
+    tools: [
+        "roadstr_motocamera_verify_payload",
+        "aapt2",
+    ],
+    srcs: [
+        "config/stock-files.json",
+        "proprietary/product/priv-app/MotCamera5/MotCamera5.apk",
+        "proprietary/product/etc/permissions/com.motorola.camera5.xml",
+        "proprietary/product/etc/permissions/com.motorola.camera5.roadstr.xml",
+        "proprietary/product/etc/permissions/privapp-permissions-com.motorola.camera5.xml",
+        "proprietary/system/framework/com.motorola.motosignature.jar",
+        "proprietary/system/etc/permissions/com.motorola.motosignature.xml",
+    ],
+    out: ["privapp-permissions-com.motorola.camera5.xml"],
+    cmd: "$(location roadstr_motocamera_verify_payload) --aapt2 $(location aapt2) $(out) $(in)",
+}
+
+android_app_import {
+    name: "MotCamera5",
+    apk: "proprietary/product/priv-app/MotCamera5/MotCamera5.apk",
+    preprocessed: true,
+    privileged: true,
+    product_specific: true,
+    // The OEM dex_import is install-only. The genrule enforces the package,
+    // ordered manifest libraries and input hashes. ART builds the real class
+    // loader context on this ROM. Do not relax product-wide enforcement.
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "com.motorola.motosignature",
+        "roadstr_motocamera_library_xml",
+        "roadstr_motocamera_feature",
+        "roadstr_motocamera_device_feature",
+        "roadstr_motocamera_privapp",
+        "roadstr_motocamera_single_display",
+    ],
+}
+
+prebuilt_etc {
+    name: "roadstr_motocamera_single_display",
+    src: "config/roadstr-camera-components.xml",
+    sub_dir: "sysconfig",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+dex_import {
+    name: "com.motorola.motosignature",
+    jars: ["proprietary/system/framework/com.motorola.motosignature.jar"],
+}
+
+prebuilt_etc {
+    name: "roadstr_motocamera_library_xml",
+    src: "proprietary/system/etc/permissions/com.motorola.motosignature.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "roadstr_motocamera_feature",
+    src: "proprietary/product/etc/permissions/com.motorola.camera5.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "roadstr_motocamera_device_feature",
+    src: "proprietary/product/etc/permissions/com.motorola.camera5.roadstr.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "roadstr_motocamera_privapp",
+    src: ":roadstr_motocamera_verified_grants",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    product_specific: true,
+}

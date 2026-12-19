@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- Both aliases advertise Motorola capture actions. Roadstr has one display.
+         Leave LaunchAction and the ordinary Android camera intents untouched. -->
+    <component-override package="com.motorola.camera5">
+        <component class="com.motorola.camera.LaunchActionCli" enabled="false" />
+    </component-override>
+</config>

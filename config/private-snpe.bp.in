@@ -1,0 +1,68 @@
+// Generated only after explicit local preparation. No vendor or public-list changes.
+genrule {
+    name: "roadstr_snpe_checked",
+    tools: ["roadstr_verify_snpe"],
+    srcs: ["libSNPE.so"],
+    out: ["libSNPE.so"],
+    cmd: "$(location roadstr_verify_snpe) $(in) $(out)",
+}
+
+// The C++ dependency already ships in the APK. Expose the exact ELF to the
+// build-time checker only. Do not add a second C++ runtime to the image.
+genrule {
+    name: "roadstr_snpe_cpp_checked",
+    tools: ["roadstr_verify_snpe"],
+    srcs: ["libc++_shared.so"],
+    out: ["libc++_shared.so"],
+    cmd: "$(location roadstr_verify_snpe) --cpp $(in) $(out)",
+}
+
+cc_prebuilt_library_shared {
+    name: "roadstr_motocamera_cpp",
+    stem: "libc++_shared",
+    srcs: [":roadstr_snpe_cpp_checked"],
+    product_specific: true,
+    compile_multilib: "64",
+    installable: false,
+    stl: "none",
+    system_shared_libs: [
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    strip: {
+        none: true,
+    },
+    check_elf_files: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "roadstr_motocamera_snpe",
+    stem: "libSNPE",
+    srcs: [":roadstr_snpe_checked"],
+    product_specific: true,
+    relative_install_path: "motocamera",
+    compile_multilib: "64",
+    stl: "none",
+    shared_libs: [
+        "liblog",
+        "roadstr_motocamera_cpp",
+    ],
+    system_shared_libs: [
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    strip: {
+        none: true,
+    },
+    check_elf_files: true,
+}
+
+install_symlink {
+    name: "roadstr_motocamera_snpe_link",
+    product_specific: true,
+    installed_location: "priv-app/MotCamera5/lib/arm64/libSNPE.so",
+    symlink_target: "/product/lib64/motocamera/libSNPE.so",
+    required: ["roadstr_motocamera_snpe"],
+}

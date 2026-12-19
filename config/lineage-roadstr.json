@@ -1,0 +1,97 @@
+{
+  "scope": "Source declarations only. No runtime or binary compatibility verdict.",
+  "snpe_provider": "vendor",
+  "source_sha256_lf": {
+    "roadstr/lineage_roadstr.mk": "daae04faa683ba3378f354eb5559613bf57757b78640d826ae42207e7cff4059",
+    "roadstr/device.mk": "607cdffe21280cff1d719f9796d2e3fb9005f6419a54e43d71e0b5db573da1ed",
+    "roadstr/proprietary-files.txt": "d481d74a6cbe855b2ccf6bc98e145aba08d8e901a825612928e49f631e7c00c9",
+    "roadstr/lineage.dependencies": "669c5821da23e9d3ca47a71669960ed19c100dbccffdca1fad127144919eae96",
+    "sm8750-common/proprietary-files.txt": "0857da66bf9ff2e9d332592aeac76381bac43a0af726954ffa06a876d8c86803",
+    "sm8750-common/common.mk": "a241b33083a588e1d168f21a8a497b2293216711d09f98009e26533bace8967f"
+  },
+  "product_fingerprint_overrides": [
+    "motorola/roadstr_g/roadstr:16/W1WRS36.39-115-4/edd95a-8ad0d:user/release-keys"
+  ],
+  "payload_collisions": [],
+  "provider_sensor_and_linkage_paths": {
+    "vendor/bin/hw/vendor.qti.camera.provider-service_64": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/etc/init/vendor.qti.camera.provider-service_64.rc": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/camera/com.qti.sensormodule.mot_roadstr_s5kgnj_qtech.bin": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/camera/com.qti.sensormodule.mot_roadstr_s5kjns_ofilm.bin": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/camera/com.qti.sensormodule.mot_roadstr_s5kjns_uw_sunny.bin": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/camera/com.qti.tuned.mot_roadstr_s5kgnj.bin": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/camera/com.qti.tuned.mot_roadstr_s5kjns.bin": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/camera/com.qti.tuned.mot_roadstr_s5kjns_uw.bin": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/libSNPE.so": [],
+    "vendor/lib64/libarcsoft_qnnhtp.so": [
+      "roadstr/proprietary-files.txt"
+    ],
+    "vendor/lib64/libcdsprpc.so": [
+      "sm8750-common/proprietary-files.txt"
+    ]
+  },
+  "unconfirmed_paths": [
+    "vendor/lib64/libSNPE.so"
+  ],
+  "stock_reference_paths_also_declared": [
+    "/vendor/etc/camera/mot_engine_config.bin",
+    "/vendor/etc/init/vendor.qti.camera.provider-service_64.rc",
+    "/vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml",
+    "/vendor/lib/rfsa/adsp/libSnpeHtpV73Skel.so",
+    "/vendor/lib64/camera/com.qti.sensormodule.mot_roadstr_s5kgnj_qtech.bin",
+    "/vendor/lib64/camera/com.qti.sensormodule.mot_roadstr_s5kjns_ofilm.bin",
+    "/vendor/lib64/camera/com.qti.sensormodule.mot_roadstr_s5kjns_uw_sunny.bin",
+    "/vendor/lib64/camera/com.qti.tuned.mot_roadstr_s5kgnj.bin",
+    "/vendor/lib64/camera/com.qti.tuned.mot_roadstr_s5kjns.bin",
+    "/vendor/lib64/camera/com.qti.tuned.mot_roadstr_s5kjns_uw.bin",
+    "/vendor/lib64/hw/audio/libQnnSystem.so",
+    "/vendor/lib64/libOpenCL.so",
+    "/vendor/lib64/libQnnHtp.so",
+    "/vendor/lib64/libQnnHtpV73Stub.so",
+    "/vendor/lib64/libQnnSystem.so",
+    "/vendor/lib64/libSnpeHtpV73Stub.so",
+    "/vendor/lib64/libarc.ion.so",
+    "/vendor/lib64/libarcsoft_portrait_distortion_correction.so",
+    "/vendor/lib64/libarcsoft_qnnhtp.so",
+    "/vendor/lib64/libarcsoft_tfs_hdr.so",
+    "/vendor/lib64/libarcsoft_tfs_motioncapture.so",
+    "/vendor/lib64/libarcsoft_tfs_portrait_hdr.so",
+    "/vendor/lib64/libarcsoft_tfs_portrait_sn.so",
+    "/vendor/lib64/libarcsoft_tfs_sn.so",
+    "/vendor/lib64/libarcsoft_tfs_sr.so",
+    "/vendor/lib64/libcdsprpc.so",
+    "/vendor/lib64/libfastcvopt.so",
+    "/vendor/lib64/libportrait_repair_qnn.so",
+    "/vendor/lib64/libqti-perfd-client.so",
+    "/vendor/lib64/libvmmem.so",
+    "/vendor/lib64/rfs/dsp/libworker_pool.so"
+  ],
+  "review_items": [
+    "Some vendor paths are undeclared in these lists. Verify the staged ROM."
+  ],
+  "revisions": {
+    "LineageOS/android_device_motorola_roadstr": "0f699850e8a2d30c717881f5e7f9a7aa0a3f61e1",
+    "LineageOS/android_device_motorola_sm8750-common": "da3c852ddfe261ccfef3e67f5f03594d18a36a21",
+    "LineageOS/android_vendor_lineage": "be774b63454706df377dffaeaa2f55a06a4ecb72",
+    "LineageOS/lineage_wiki": "434523ca96dca0db03f5da0acd80943a69046be0"
+  }
+}

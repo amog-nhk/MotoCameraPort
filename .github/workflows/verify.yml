@@ -1,0 +1,26 @@
+name: Source verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify inventory, staged bytes and checksums
+        run: python3 -B scripts/source.py --index
+      - name: Exercise source-only tests with GNU Make
+        run: |
+          make --version
+          python3 -B -m unittest discover -s tests -v
+      - name: Check the source archive
+        run: python3 -B scripts/source.py --index --zip "$RUNNER_TEMP/MotoCameraPort-source.zip"

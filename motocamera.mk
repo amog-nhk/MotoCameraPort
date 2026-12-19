@@ -1,0 +1,32 @@
+# Inherited makefiles may be evaluated before the final product variables exist.
+# Run scripts/check.py --baseline against the staged product before opting in.
+ifneq ($(strip $(PRODUCT_DEVICE)),)
+  ifneq ($(strip $(PRODUCT_DEVICE)),roadstr)
+    $(error MotoCameraPort requires PRODUCT_DEVICE=roadstr)
+  endif
+endif
+ifneq ($(strip $(PLATFORM_SDK_VERSION)),37)
+  $(error MotoCameraPort needs an Android 17 SDK 37 product)
+endif
+
+_roadstr_motocam := vendor/motorola/motocamera
+_roadstr_mc_files := \
+    product/etc/permissions/com.motorola.camera5.roadstr.xml \
+    product/etc/permissions/com.motorola.camera5.xml \
+    product/etc/permissions/privapp-permissions-com.motorola.camera5.xml \
+    product/priv-app/MotCamera5/MotCamera5.apk \
+    system/etc/permissions/com.motorola.motosignature.xml \
+    system/framework/com.motorola.motosignature.jar
+$(foreach f,$(_roadstr_mc_files),$(if $(wildcard $(_roadstr_motocam)/proprietary/$(f)),,$(error MotoCameraPort missing $(f). Run scripts/extract.py with the matching archive)))
+PRODUCT_SOONG_NAMESPACES += vendor/motorola/motocamera
+# Explicit partition owners also cover products that trim transitive packages.
+PRODUCT_PACKAGES += \
+    MotCamera5 \
+    com.motorola.motosignature \
+    roadstr_motocamera_library_xml \
+    roadstr_motocamera_feature \
+    roadstr_motocamera_device_feature \
+    roadstr_motocamera_privapp \
+    roadstr_motocamera_single_display
+_roadstr_mc_files :=
+_roadstr_motocam :=

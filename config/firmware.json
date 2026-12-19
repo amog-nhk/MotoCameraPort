@@ -1,0 +1,178 @@
+{
+  "device": "roadstr",
+  "model": "XT2601-4",
+  "channel_from_filename": "RETIN",
+  "build": "A171WRH.35-24",
+  "fingerprint": "motorola/roadstr_g/roadstr:17/A171WRH.35-24/322536-0accc:user/release-keys",
+  "system_sdk": 37,
+  "vendor_sdk": 35,
+  "vendor_fingerprint": "motorola/roadstr_g/roadstr:15/VWR35HV-A171-ST3/322536:user/release-keys",
+  "security_patch": "2026-10-01",
+  "zip_sha256": "7a4a74cc412383d59992318538d7ef0c7f6da7e49ee361b11a2eb90b11c86556",
+  "sparse_chunks": [
+    [
+      "super.img_sparsechunk.0",
+      "2baa007e475e3e704f56a677c1f47349",
+      true
+    ],
+    [
+      "super.img_sparsechunk.1",
+      "2f7076939beed7b9c63e04e4d86ae7db",
+      true
+    ],
+    [
+      "super.img_sparsechunk.2",
+      "4fb7988b511d9a112e442e98ec0ff6fe",
+      true
+    ],
+    [
+      "super.img_sparsechunk.3",
+      "975af06f78b336f522c12846934c1904",
+      true
+    ],
+    [
+      "super.img_sparsechunk.4",
+      "23385b7e8b391a2b555afd052a971f6e",
+      true
+    ],
+    [
+      "super.img_sparsechunk.5",
+      "7049bd7512373d31be62561e8a71d9b4",
+      true
+    ],
+    [
+      "super.img_sparsechunk.6",
+      "1510098aacb102b4ff160d8137e5c8c9",
+      true
+    ],
+    [
+      "super.img_sparsechunk.7",
+      "c0b1fe385603b36f5f0fe67675c43035",
+      true
+    ],
+    [
+      "super.img_sparsechunk.8",
+      "9425a11437819944a2f7b2ef1fa02a59",
+      true
+    ],
+    [
+      "super.img_sparsechunk.9",
+      "cf23acec7c019013d3202a1d3942c154",
+      true
+    ],
+    [
+      "super.img_sparsechunk.10",
+      "2698e51c4bafd79591ec0a5a65f4e374",
+      true
+    ],
+    [
+      "super.img_sparsechunk.11",
+      "4d00549626c2c2353bcb0a420becd318",
+      true
+    ],
+    [
+      "super.img_sparsechunk.12",
+      "678fa5335dea6dc8f3d7eec86ba0c587",
+      true
+    ],
+    [
+      "super.img_sparsechunk.13",
+      "38b0f66d6ee49d37b6d1e5dfa3d2e7e4",
+      true
+    ],
+    [
+      "super.img_sparsechunk.14",
+      "560e4e114706c528cd119e1d56c30a10",
+      true
+    ],
+    [
+      "super.img_sparsechunk.15",
+      "35c61772d5dc5ab31b799319b7e49207",
+      true
+    ],
+    [
+      "super.img_sparsechunk.16",
+      "ee4ec3da61f823e1055fc8a72928537c",
+      true
+    ],
+    [
+      "super.img_sparsechunk.17",
+      "cd116a619b00e626cd863b5539a57837",
+      true
+    ],
+    [
+      "super.img_sparsechunk.18",
+      "368fb8d81a2e41638b49100166a0b56d",
+      true
+    ],
+    [
+      "super.img_sparsechunk.19",
+      "aa09fa8472cb75cda0b8301c91c3a1e9",
+      true
+    ],
+    [
+      "super.img_sparsechunk.20",
+      "831f13ee8b50d5f8bd7f18540d8f25ae",
+      true
+    ],
+    [
+      "super.img_sparsechunk.21",
+      "3ff2b46964fc59564ab973e07101ba8f",
+      true
+    ],
+    [
+      "super.img_sparsechunk.22",
+      "eac0ef0b41e0d02c67727c7c6ddec25a",
+      true
+    ],
+    [
+      "super.img_sparsechunk.23",
+      "c1465fd2cd01e835333d816cc69406ef",
+      true
+    ]
+  ],
+  "logical_partitions": {
+    "product_a": [
+      [
+        1048576,
+        7203463168
+      ]
+    ],
+    "system_a": [
+      [
+        7204765696,
+        739934208
+      ]
+    ],
+    "system_b": [
+      [
+        7945060352,
+        578551808
+      ]
+    ],
+    "system_dlkm_a": [
+      [
+        8523874304,
+        7647232
+      ]
+    ],
+    "system_ext_a": [
+      [
+        8532262912,
+        612126720
+      ]
+    ],
+    "vendor_a": [
+      [
+        9144631296,
+        2059153408
+      ]
+    ],
+    "vendor_dlkm_a": [
+      [
+        11204034560,
+        25964544
+      ]
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+--- a/lineage_roadstr.mk
++++ b/lineage_roadstr.mk
+@@ -16,4 +16,5 @@
+ PRODUCT_NAME := lineage_roadstr
+ PRODUCT_DEVICE := roadstr
++$(call inherit-product, vendor/motorola/motocamera/motocamera.mk)
+ PRODUCT_MANUFACTURER := motorola
+ PRODUCT_BRAND := motorola
