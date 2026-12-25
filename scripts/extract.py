@@ -1,5 +1,6 @@
 """Prepare MotoCameraPort from the XT2601-4 RETIN firmware ZIP or a private six-file TAR."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import stat
@@ -8,6 +9,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from verify_payload import read_tar
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -15,19 +18,20 @@ def config(name):
     return json.loads((ROOT / 'config' / name).read_text(encoding='utf8'))
 
 
-def destination(record):
-    target = ROOT / record['local']
-    if (not target.is_relative_to(ROOT) or target == ROOT
-            or target.relative_to(ROOT).parts[0] not in ('proprietary', 'reference')
+def destination(record, root=None):
+    root = ROOT if root is None else root
+    target = root / record['local']
+    if (not target.is_relative_to(root) or target == root
+            or target.relative_to(root).parts[0] not in ('proprietary', 'reference')
             or target.resolve() != target or target.is_symlink()):
         raise ValueError('Unexpected destination for ' + record['local'])
     return target
 
 
-def check_inputs(records, allow_missing=False):
+def check_inputs(records, allow_missing=False, root=None):
     errors = []
     for row in records:
-        path = destination(row)
+        path = destination(row, root)
         if not path.exists():
             if not allow_missing:
                 errors.append('Missing ' + row['local'])
@@ -39,7 +43,8 @@ def check_inputs(records, allow_missing=False):
             if hashlib.file_digest(src, 'sha256').hexdigest() != row['sha256']:
                 errors.append('Wrong SHA-256 for ' + row['local'])
     if errors:
-        raise ValueError('\n'.join(errors) + '\nIf any files conflict, move them aside. Run '
+        raise ValueError('\n'.join(errors) + '\nMove conflicting files aside. Place the private TAR in '
+                         'vendor/motorola/motocamera/ or run '
                          'python3 vendor/motorola/motocamera/scripts/extract.py ARCHIVE from the ROM root.')
 
 
@@ -60,24 +65,32 @@ def materialize(record, raw):
 
 
 def restore_tar(path, records):
-    # Validate the entire set before writing. Never unpack member paths or metadata.
+    data = read_tar(path, records)
     expected = {r['local']: r for r in records}
-    data = {}
-    with tarfile.open(path, 'r:') as archive:
-        for member in archive:
-            row = expected.get(member.name)
-            if (not row or member.name in data or not member.isfile() or member.issparse()
-                    or member.size != row['size']):
-                raise ValueError('Unexpected, duplicate or invalid TAR entry: ' + member.name)
-            with archive.extractfile(member) as src:
-                raw = src.read()
-            validate(row, raw)
-            data[member.name] = raw
-    if expected.keys() != data.keys():
-        raise ValueError('Incomplete TAR, missing ' + ', '.join(sorted(expected.keys() - data.keys())))
     check_inputs(records, allow_missing=True)
     for name, row in expected.items():
         materialize(row, data[name])
+
+
+@contextmanager
+def build_inputs(scratch=None):
+    """Expose the same inputs as Soong to offline tools without populating the checkout."""
+    archives = list(ROOT.glob('roadstr-camera-inputs-*.tar'))
+    if not archives:
+        yield ROOT
+        return
+    if len(archives) != 1:
+        raise ValueError('Keep only one roadstr-camera-inputs-*.tar in the camera project')
+    rows = [r for r in config('stock-files.json') if r['include_in_build']]
+    check_inputs(rows, allow_missing=True)
+    data = read_tar(archives[0], rows)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+        root = Path(directory).resolve()
+        for row in rows:
+            target = destination(row, root)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data.pop(row['local']))
+        yield root
 
 
 def main():
@@ -93,7 +106,11 @@ def main():
     info = config('firmware.json')
     records = [r for r in config('stock-files.json') if r['include_in_build'] or args.references]
     if args.check:
-        check_inputs(records)
+        if args.references:
+            check_inputs(records)
+        else:
+            with build_inputs(args.scratch) as inputs:
+                check_inputs(records, root=inputs)
         print(f'OK: {len(records)} local files verified.')
         return
     if args.archive.suffix.lower() == '.tar':

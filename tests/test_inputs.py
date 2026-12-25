@@ -14,6 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import extract
+from verify_payload import generate
 from check import declaration_conflicts
 
 
@@ -104,6 +105,11 @@ class InputTests(unittest.TestCase):
             result = run(script, *args)
             self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('inherit-product', output.read_text())
+        private = self.root / 'private.patch'
+        result = run('rom.py', product, '--private-snpe', '--patch', private)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('libSNPE.so', result.stderr)
+        self.assertFalse(private.exists())
 
     def test_feature_conflicts_in_unrelated_xml(self):
         folder = self.root / 'product/etc/sysconfig'
@@ -114,3 +120,64 @@ class InputTests(unittest.TestCase):
             declaration_conflicts(self.root, False, errors)
             self.assertEqual(len(errors), 1)
             self.assertIn('com.motorola.camera5.roadstr', errors[0])
+
+    def camera_archive(self):
+        config = self.port / 'config'
+        config.mkdir()
+        manifest = config / 'stock-files.json'
+        manifest.write_text(json.dumps(self.rows))
+        self.archive = self.port / 'roadstr-camera-inputs-A171WRH.35-24.tar'
+        self.bundle(self.entries)
+        return manifest
+
+    def test_build_from_tar_without_extraction(self):
+        manifest = self.camera_archive()
+        out = self.root / 'gen'
+        with patch('verify_payload.subprocess.check_output', return_value=b'badging') as aapt, \
+                patch('verify_payload.verify_badging') as verify:
+            generate([manifest, self.archive], out, 'aapt2')
+            aapt.assert_called_once()
+            verify.assert_called_once_with('badging')
+        self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()},
+                         {Path(n).name: data for n, data in self.entries})
+        with extract.build_inputs() as inputs:
+            extract.check_inputs(self.rows, root=inputs)
+        self.assertFalse(inputs.exists())
+        self.assertFalse((self.port / 'proprietary').exists())
+
+    def test_build_from_loose_files_and_conflicts(self):
+        manifest = self.camera_archive()
+        extract.restore_tar(self.archive, self.rows)
+        loose = [self.port / name for name, _ in self.entries]
+        out = self.root / 'gen'
+        generate([manifest, *loose], out, None)
+        self.assertEqual(len(list(out.iterdir())), 6)
+        generate([manifest, self.archive, loose[0]], out, None)
+        loose[0].write_bytes(b'broken')
+        with self.assertRaisesRegex(ValueError, 'conflicts'):
+            generate([manifest, self.archive, *loose], out, None)
+        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            generate([manifest, *loose], out, None)
+        self.assertEqual((out / loose[0].name).read_bytes(), self.entries[0][1])
+
+    def test_build_rejects_ambiguous_archives_and_missing_payload(self):
+        manifest = self.camera_archive()
+        out = self.root / 'gen'
+        with self.assertRaisesRegex(ValueError, 'Supply'):
+            generate([manifest], out, None)
+        extra = self.port / 'roadstr-camera-inputs-second.tar'
+        extra.touch()
+        with self.assertRaisesRegex(ValueError, 'Multiple'):
+            generate([manifest, self.archive, extra], out, None)
+        with self.assertRaisesRegex(ValueError, 'only one'):
+            with extract.build_inputs():
+                self.fail('Ambiguous archive selection')
+        self.assertFalse(out.exists())
+
+    def test_build_rejects_bad_manifest_before_installing_outputs(self):
+        manifest = self.camera_archive()
+        out = self.root / 'gen'
+        with patch('verify_payload.subprocess.check_output', return_value=b'unexpected'):
+            with self.assertRaisesRegex(ValueError, 'wrong package'):
+                generate([manifest, self.archive], out, 'aapt2')
+        self.assertEqual(list(out.iterdir()), [])

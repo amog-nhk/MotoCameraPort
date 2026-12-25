@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import zipfile
 
+from extract import build_inputs
 from native import APK, ELFFile, ROOT, WRAPPER, dynamic_symbols, snpe_requirements
 from verify_snpe import DIGEST, CPP_DIGEST, verified
 
@@ -43,10 +44,10 @@ def providers(folder):
     return entries
 
 
-def compare(data, maps):
-    required = snpe_requirements()
+def compare(data, maps, apk=APK):
+    required = snpe_requirements(apk)
     graph = json.loads((ROOT / 'config/dependencies.json').read_text())['jni']
-    with zipfile.ZipFile(APK) as archive:
+    with zipfile.ZipFile(apk) as archive:
         def member(name):
             blob = archive.read(name)
             if hashlib.sha256(blob).hexdigest() != graph[Path(name).name]['sha256']:
@@ -70,6 +71,15 @@ def compare(data, maps):
               if s.name in required}
     if len(wanted) != 44 or any(types.get(name) != kind for name, kind in wanted.items()):
         raise ValueError('Mismatch in wrapper symbol names or types')
+    if maps is None:
+        # Only the previously audited bytes qualify for the pinned preparation path.
+        pinned = json.loads((ROOT / 'config/snpe-abi.json').read_text())
+        if (hashlib.sha256(data).hexdigest() != pinned['provider_sha256']
+                or graph['libqc-snpe.so']['sha256'] != pinned['wrapper_sha256']
+                or pinned['matched_symbols'] != wanted or pinned['missing']):
+            raise ValueError('SNPE or wrapper differs from the reviewed ABI report')
+        return {'scope': 'Pinned preparation. Provider imports not rechecked against platform maps.',
+                'matched': len(wanted), 'provider_sha256': pinned['provider_sha256']}
     table = providers(maps)
     versions = {a.entry.vna_other: (v.name, a.name)
                 for v, aux in elf.get_section_by_name('.gnu.version_r').iter_versions() for a in aux}
@@ -102,42 +112,40 @@ def compare(data, maps):
             'lineage_export_map_sha256': MAPS, 'matched_symbols': dict(sorted(wanted.items()))}
 
 
-def prepare(data):
+def prepare(data, apk=APK):
     if DIRECTORY.resolve() != DIRECTORY or DIRECTORY.is_symlink():
         raise ValueError('Use a regular local proprietary/snpe directory')
-    with zipfile.ZipFile(APK) as archive:
+    with zipfile.ZipFile(apk) as archive:
         cpp = archive.read('lib/arm64-v8a/libc++_shared.so')
     if hashlib.sha256(cpp).hexdigest() != CPP_DIGEST:
         raise ValueError('Unexpected C++ runtime inside the APK')
     DIRECTORY.mkdir(parents=True, exist_ok=True)
-    for name, blob in [('libSNPE.so', data), ('libc++_shared.so', cpp), ('Android.bp', TEMPLATE.read_bytes())]:
-        path = DIRECTORY / name
+    outputs = {DIRECTORY / 'libSNPE.so': data, DIRECTORY / 'libc++_shared.so': cpp,
+               DIRECTORY / 'Android.bp': TEMPLATE.read_bytes()}
+    for path, blob in outputs.items():
         if path.is_symlink() or (path.exists() and path.read_bytes() != blob):
             raise ValueError('Refusing to overwrite ' + str(path))
+    for path, blob in outputs.items():
         if not path.exists():
             with path.open('xb') as out:
                 out.write(blob)
 
 
-def check_prepared():
-    verified(DIRECTORY / 'libSNPE.so')
-    verified(DIRECTORY / 'libc++_shared.so', cpp=True)
-    bp = DIRECTORY / 'Android.bp'
-    if bp.is_symlink() or bp.read_bytes() != TEMPLATE.read_bytes():
-        raise ValueError('Changed private SNPE build rules')
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('library', type=Path)
-    parser.add_argument('--maps', required=True, type=Path, help='Directory containing the four pinned export maps')
+    parser.add_argument('--maps', type=Path, help='Recheck the 291 imports against four pinned export maps')
     parser.add_argument('--prepare', action='store_true', help='Stage a licensed copy locally for an opt-in test build')
     args = parser.parse_args()
+    if args.maps is None and not args.prepare:
+        parser.error('Provide --maps for the full audit or use --prepare for the exact pinned runtime')
     try:
         data = verified(args.library)
-        report = compare(data, args.maps)
-        if args.prepare:
-            prepare(data)
+        with build_inputs() as inputs:
+            apk = inputs / APK.relative_to(ROOT)
+            report = compare(data, args.maps, apk)
+            if args.prepare:
+                prepare(data, apk)
         print(json.dumps(report, indent=2))
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         parser.error(str(exc))

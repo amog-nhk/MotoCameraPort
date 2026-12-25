@@ -19,6 +19,17 @@ def verified(path, cpp=False):
     return data
 
 
+def check_prepared(root):
+    directory = root / 'proprietary/snpe'
+    if directory.is_symlink() or directory.resolve() != directory:
+        raise ValueError('Use a regular local proprietary/snpe directory')
+    verified(directory / 'libSNPE.so')
+    verified(directory / 'libc++_shared.so', cpp=True)
+    bp = directory / 'Android.bp'
+    if bp.is_symlink() or bp.read_bytes() != (root / 'config/private-snpe.bp.in').read_bytes():
+        raise ValueError('Changed private SNPE build rules')
+
+
 if __name__ == '__main__':
     cpp = sys.argv[1] == '--cpp'
     source, output = map(Path, sys.argv[2:] if cpp else sys.argv[1:])

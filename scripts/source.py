@@ -1,6 +1,7 @@
 """Validate or export only the explicit public source inventory. Uses Python 3.11+."""
 import argparse
 import ast
+import fnmatch
 import hashlib
 import json
 from pathlib import Path
@@ -56,6 +57,22 @@ def validate(name, data):
                 raise ValueError('Unpackaged documentation link in ' + name + ' -> ' + link)
 
 
+def verify_blueprint(bp, payload):
+    names = sorted(Path(path).name for path in payload)
+    rule = re.search(r'genrule\s*\{(.*?)\}', bp, re.S)
+    if not rule or '--aapt2 $(location aapt2) --out-dir $(genDir) $(in)' not in rule[1]:
+        raise ValueError('Missing Soong verification or output directory')
+    outputs = re.search(r'out:\s*\[(.*?)\]', rule[1], re.S)
+    references = re.findall(r'":roadstr_motocamera_payload\{([^}]+)\}"', bp)
+    globs = re.findall(r'"proprietary/([^"]+)"', rule[1])
+    if (not outputs or sorted(re.findall(r'"([^"]+)"', outputs[1])) != names
+            or sorted(references) != names or '"roadstr-camera-inputs-*.tar"' not in rule[1]
+            or '"config/stock-files.json"' not in rule[1]
+            or any(re.search(r'\b(?:src|apk|jars):[^\n]*"proprietary/', line) for line in bp.splitlines())
+            or any(sum(fnmatch.fnmatchcase(path, g) for g in globs) != 1 for path in payload)):
+        raise ValueError('Incorrect Soong camera inputs, generated files or consumers')
+
+
 def sources():
     result = {}
     for name in sorted(FILES):
@@ -72,8 +89,8 @@ def sources():
     declared = result['proprietary-files.txt'].decode().splitlines()
     bp = result['Android.bp'].decode()
     mk = result['motocamera.mk'].decode()
+    verify_blueprint(bp, payload)
     if (len(rows) != 74 or len(payload) != 6 or sorted(payload) != sorted(declared)
-            or set(re.findall(r'"proprietary/([^"]+)"', bp)) != payload
             or not all(p in mk for p in payload)):
         raise ValueError('Unexpected OEM build input inventory')
     result[SUMS] = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n'

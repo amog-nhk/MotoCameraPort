@@ -19,11 +19,18 @@ _roadstr_mc_files := \
     system/framework/com.motorola.motosignature.jar
 _roadstr_mc_missing := $(strip $(foreach f,$(_roadstr_mc_files), \
     $(if $(wildcard $(_roadstr_motocam)/proprietary/$(f)),,$(f))))
+_roadstr_mc_archives := $(wildcard $(_roadstr_motocam)/roadstr-camera-inputs-*.tar)
+ifneq ($(word 2,$(_roadstr_mc_archives)),)
+  $(error MotoCameraPort found multiple TARs. Keep one reviewed archive in $(_roadstr_motocam))
+endif
+ifeq ($(_roadstr_mc_archives),)
 ifneq ($(_roadstr_mc_missing),)
   $(error MotoCameraPort missing $(words $(_roadstr_mc_missing)) input(s) under $(_roadstr_motocam)/proprietary/ \
-      [$(_roadstr_mc_missing)]. From the ROM root run python3 $(_roadstr_motocam)/scripts/extract.py ARCHIVE \
-      with your private .tar or RETIN A171WRH.35-24 ZIP. See $(_roadstr_motocam)/docs/integration.md)
+      [$(_roadstr_mc_missing)]. Place roadstr-camera-inputs-A171WRH.35-24.tar in $(_roadstr_motocam)/ or run python3 $(_roadstr_motocam)/scripts/extract.py ARCHIVE \
+      with the RETIN A171WRH.35-24 ZIP. See $(_roadstr_motocam)/docs/integration.md)
 endif
+endif
+_roadstr_mc_archives :=
 _roadstr_mc_missing :=
 PRODUCT_SOONG_NAMESPACES += vendor/motorola/motocamera
 # Explicit partition owners also cover products that trim transitive packages.

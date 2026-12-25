@@ -20,6 +20,15 @@ class SourceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 source.validate('README.md', sample)
 
+    def test_no_bypass_of_generated_camera_inputs(self):
+        bp = (ROOT / 'Android.bp').read_text()
+        paths = (ROOT / 'proprietary-files.txt').read_text().splitlines()
+        for mutation in ['--aapt2 $(location aapt2)', 'roadstr-camera-inputs-*.tar',
+                         ':roadstr_motocamera_payload{MotCamera5.apk}',
+                         ':roadstr_motocamera_payload{com.motorola.motosignature.jar}']:
+            with self.assertRaises(ValueError):
+                source.verify_blueprint(bp.replace(mutation, 'wrong'), paths)
+
     def test_source_export(self):
         files = source.sources()
         self.assertEqual(len(files), len(source.FILES) + 1)

@@ -8,8 +8,8 @@ python_binary_host {
     srcs: ["scripts/verify_snpe.py"],
 }
 
-// Verify the complete input set in the build graph. Pass through the
-// original grant file byte-for-byte, without unpacking or re-signing the APK.
+// All six installable files come from one verified build action. Globs allow
+// an authorized TAR or an existing extraction, including read-only trees.
 python_binary_host {
     name: "roadstr_motocamera_verify_payload",
     main: "scripts/verify_payload.py",
@@ -17,27 +17,34 @@ python_binary_host {
 }
 
 genrule {
-    name: "roadstr_motocamera_verified_grants",
+    name: "roadstr_motocamera_payload",
     tools: [
         "roadstr_motocamera_verify_payload",
         "aapt2",
     ],
     srcs: [
         "config/stock-files.json",
-        "proprietary/product/priv-app/MotCamera5/MotCamera5.apk",
-        "proprietary/product/etc/permissions/com.motorola.camera5.xml",
-        "proprietary/product/etc/permissions/com.motorola.camera5.roadstr.xml",
-        "proprietary/product/etc/permissions/privapp-permissions-com.motorola.camera5.xml",
-        "proprietary/system/framework/com.motorola.motosignature.jar",
-        "proprietary/system/etc/permissions/com.motorola.motosignature.xml",
+        "roadstr-camera-inputs-*.tar",
+        "proprietary/product/etc/permissions/com.motorola.camera5*.xml",
+        "proprietary/product/etc/permissions/privapp-permissions-com.motorola.camera5*.xml",
+        "proprietary/product/priv-app/MotCamera5/MotCamera5*.apk",
+        "proprietary/system/etc/permissions/com.motorola.motosignature*.xml",
+        "proprietary/system/framework/com.motorola.motosignature*.jar",
     ],
-    out: ["privapp-permissions-com.motorola.camera5.xml"],
-    cmd: "$(location roadstr_motocamera_verify_payload) --aapt2 $(location aapt2) $(out) $(in)",
+    out: [
+        "com.motorola.camera5.roadstr.xml",
+        "com.motorola.camera5.xml",
+        "privapp-permissions-com.motorola.camera5.xml",
+        "MotCamera5.apk",
+        "com.motorola.motosignature.xml",
+        "com.motorola.motosignature.jar",
+    ],
+    cmd: "$(location roadstr_motocamera_verify_payload) --aapt2 $(location aapt2) --out-dir $(genDir) $(in)",
 }
 
 android_app_import {
     name: "MotCamera5",
-    apk: "proprietary/product/priv-app/MotCamera5/MotCamera5.apk",
+    apk: ":roadstr_motocamera_payload{MotCamera5.apk}",
     preprocessed: true,
     privileged: true,
     product_specific: true,
@@ -68,19 +75,19 @@ prebuilt_etc {
 
 dex_import {
     name: "com.motorola.motosignature",
-    jars: ["proprietary/system/framework/com.motorola.motosignature.jar"],
+    jars: [":roadstr_motocamera_payload{com.motorola.motosignature.jar}"],
 }
 
 prebuilt_etc {
     name: "roadstr_motocamera_library_xml",
-    src: "proprietary/system/etc/permissions/com.motorola.motosignature.xml",
+    src: ":roadstr_motocamera_payload{com.motorola.motosignature.xml}",
     sub_dir: "permissions",
     filename_from_src: true,
 }
 
 prebuilt_etc {
     name: "roadstr_motocamera_feature",
-    src: "proprietary/product/etc/permissions/com.motorola.camera5.xml",
+    src: ":roadstr_motocamera_payload{com.motorola.camera5.xml}",
     sub_dir: "permissions",
     filename_from_src: true,
     product_specific: true,
@@ -88,7 +95,7 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "roadstr_motocamera_device_feature",
-    src: "proprietary/product/etc/permissions/com.motorola.camera5.roadstr.xml",
+    src: ":roadstr_motocamera_payload{com.motorola.camera5.roadstr.xml}",
     sub_dir: "permissions",
     filename_from_src: true,
     product_specific: true,
@@ -96,7 +103,7 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "roadstr_motocamera_privapp",
-    src: ":roadstr_motocamera_verified_grants",
+    src: ":roadstr_motocamera_payload{privapp-permissions-com.motorola.camera5.xml}",
     sub_dir: "permissions",
     filename_from_src: true,
     product_specific: true,

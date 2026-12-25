@@ -166,6 +166,15 @@ class PortTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('missing 6 input', result.stderr)
         self.assertIn('vendor/motorola/motocamera/scripts/extract.py', result.stderr)
+        # A TAR alone is enough for product selection. The host rule checks its bytes.
+        archive = port / 'roadstr-camera-inputs-A171WRH.35-24.tar'
+        archive.touch()
+        self.assertIn('MC_MODULES=ExistingCamera MotCamera5', run().stdout)
+        extra = port / 'roadstr-camera-inputs-second.tar'
+        extra.touch()
+        self.assertIn('multiple TARs', run().stderr)
+        extra.unlink()
+        archive.unlink()
         for item in missing:
             self.assertIn(item.name, result.stderr)
             item.parent.mkdir(parents=True, exist_ok=True)

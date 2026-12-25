@@ -29,8 +29,8 @@ def dynamic_symbols(stream):
     return imports, exports
 
 
-def snpe_requirements():
-    with zipfile.ZipFile(APK) as apk:
+def snpe_requirements(apk_path=APK):
+    with zipfile.ZipFile(apk_path) as apk:
         symbols, _ = dynamic_symbols(io.BytesIO(apk.read(WRAPPER)))
     required = {s for s in symbols if '3zdl' in s and s.startswith('_Z')}
     if not required:
@@ -38,8 +38,8 @@ def snpe_requirements():
     return required
 
 
-def snpe_missing(path):
-    required = snpe_requirements()
+def snpe_missing(path, apk_path=APK):
+    required = snpe_requirements(apk_path)
     with path.open('rb') as stream:
         _, exported = dynamic_symbols(stream)
     return sorted(required - exported)
@@ -52,7 +52,11 @@ if __name__ == '__main__':
     parser.add_argument('library', type=Path, nargs='?',
                         default=ROOT / 'reference/stock/vendor/lib64/libSNPE.so')
     args = parser.parse_args()
-    absent = snpe_missing(args.library)
-    print(json.dumps({'wrapper': WRAPPER, 'required_zdl_symbols': len(snpe_requirements()),
+    from extract import build_inputs
+    with build_inputs() as inputs:
+        apk = inputs / APK.relative_to(ROOT)
+        absent = snpe_missing(args.library, apk)
+        required = len(snpe_requirements(apk))
+    print(json.dumps({'wrapper': WRAPPER, 'required_zdl_symbols': required,
                       'missing_count': len(absent), 'missing': absent}, indent=2))
     raise SystemExit(1 if absent else 0)

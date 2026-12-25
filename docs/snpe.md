@@ -33,6 +33,16 @@ The default port keeps the vendor check. The experiment installs a hash-pinned p
 
 Start with the [base extraction instructions](integration.md). Use an authorized, independently reviewed copy of the exact runtime. The source ZIP omits this binary. The historical reference provides no assurance of security support. Do not ship it in a privileged app based on this comparison alone.
 
+The optional provider works with either the camera TAR or an existing extraction. Set `SNPE` to an authorized local copy of the pinned provider. With the Python environment from the integration guide, the shorter preparation path is available for these exact audited bytes.
+
+```sh
+MC=vendor/motorola/motocamera
+"$PY" "$MC/scripts/snpe.py" "$SNPE" --prepare
+"$PY" "$MC/scripts/check.py" --private-snpe
+```
+
+The shorter path verifies the provider and APK components, ELF dependencies, alignment and all 44 symbol names and types against the pinned report. It relies on the prior 291-import analysis. To repeat that analysis, use the full procedure below. Both paths require explicit `snpe.mk` inheritance to include the provider. Neither changes the vendor library or confirms runtime loading.
+
 Use the `PY` interpreter from the integration guide. Set `SNPE` to the reviewed local file and `MAPS` to a directory containing the four linked map files at their pinned revisions. From the ROM root, reproduce the audit with Python 3.11 or later and the project dependencies.
 
 ```sh

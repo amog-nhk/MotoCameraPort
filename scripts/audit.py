@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
+from extract import build_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = 16384
@@ -53,9 +54,9 @@ def dex_types(archive):
     return referenced - defined, defined
 
 
-def main():
+def main(inputs):
     dep = json.loads((ROOT / 'config/dependencies.json').read_text())
-    with zipfile.ZipFile(ROOT / 'proprietary/product/priv-app/MotCamera5/MotCamera5.apk') as apk:
+    with zipfile.ZipFile(inputs / 'proprietary/product/priv-app/MotCamera5/MotCamera5.apk') as apk:
         if len(apk.namelist()) != len(set(apk.namelist())):
             raise ValueError('Duplicate APK entries')
         refs, defined = dex_types(apk)
@@ -81,7 +82,7 @@ def main():
     print(f'{len(defined)} defined DEX types, {len(refs)} external class descriptors')
     for name in ('com.motorola.motosignature', 'moto-settings', 'moto-core_services'):
         prefix = 'proprietary' if dep['java'][name]['required'] else 'reference/stock'
-        path = ROOT / prefix / 'system/framework' / (name + '.jar')
+        path = (inputs if prefix == 'proprietary' else ROOT) / prefix / 'system/framework' / (name + '.jar')
         if not path.exists():
             if dep['java'][name]['required']:
                 raise FileNotFoundError(path)
@@ -93,4 +94,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    with build_inputs() as inputs:
+        main(inputs)

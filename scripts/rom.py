@@ -5,9 +5,9 @@ import json
 import re
 from pathlib import Path
 
-from extract import check_inputs, config
+from extract import build_inputs, check_inputs, config
 from check_lineage import COMPONENTS, destinations
-from verify_snpe import LINK, PRIVATE
+from verify_snpe import LINK, PRIVATE, check_prepared
 
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = '$(call inherit-product, vendor/motorola/motocamera/motocamera.mk)'
@@ -70,7 +70,10 @@ def main():
     args = parser.parse_args()
     try:
         diff = plan(args.product, args.list, args.private_snpe)
-        check_inputs([r for r in config('stock-files.json') if r['include_in_build']])
+        with build_inputs() as inputs:
+            check_inputs([r for r in config('stock-files.json') if r['include_in_build']], root=inputs)
+        if args.private_snpe:
+            check_prepared(ROOT)
         if args.patch:
             with args.patch.open('x', encoding='utf8', newline='\n') as out:
                 out.write(diff)

@@ -2,14 +2,15 @@
 import argparse
 import hashlib
 import json
-import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from extract import build_inputs
+from source import verify_blueprint
 from verify_payload import verify_payload
-from verify_snpe import PRIVATE, verified
+from verify_snpe import PRIVATE, check_prepared, verified
 from staged import staged_product
 from check_lineage import COMPONENTS
 
@@ -27,13 +28,13 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def verify(root, records, errors, built=False):
+def verify(root, records, errors, built=False, inputs=ROOT):
     for row in records:
         path = root / (row['path'][1:] if built else row['local'])
         if not path.is_file():
             errors.append(f'Missing {path}')
         elif built and path.suffix == '.jar':
-            with zipfile.ZipFile(path) as new, zipfile.ZipFile(ROOT / row['local']) as orig:
+            with zipfile.ZipFile(path) as new, zipfile.ZipFile(inputs / row['local']) as orig:
                 if ([n for n in new.namelist() if n.endswith('.dex')] != ['classes.dex']
                         or new.read('classes.dex') != orig.read('classes.dex')):
                     errors.append(f'DEX changed in {path}')
@@ -41,7 +42,7 @@ def verify(root, records, errors, built=False):
             errors.append(f'Size or SHA-256 mismatch for {path}')
 
 
-def check_local(core, dep, errors, aapt=None):
+def check_local(core, dep, errors, aapt=None, inputs=ROOT):
     names = (ROOT / 'proprietary-files.txt').read_text().splitlines()
     blueprint = (ROOT / 'Android.bp').read_text()
     xml = ET.parse(ROOT / 'config' / Path(COMPONENTS).name).getroot()
@@ -51,22 +52,14 @@ def check_local(core, dep, errors, aapt=None):
         errors.append('The single-display rule must disable only the cover-screen alias')
     if sorted(names) != sorted(r['path'][1:] for r in core):
         errors.append('Payload list disagrees with the stock manifest')
-    if set(re.findall(r'"(proprietary/[^"]+)"', blueprint)) != {r['local'] for r in core}:
-        errors.append('Soong input set differs from the reviewed file list')
-    rule = re.search(r'genrule\s*\{(.*?)\}', blueprint, re.S)
-    if not rule or 'src: ":roadstr_motocamera_verified_grants"' not in blueprint:
-        errors.append('Missing Soong payload integrity gate')
-    else:
-        paths = re.findall(r'"((?:proprietary|config)/[^"]+)"', rule.group(1))
-        if '--aapt2 $(location aapt2)' not in rule.group(1):
-            errors.append('Build rule must verify the APK manifest')
-        verify_payload([ROOT / name for name in paths], aapt)
-        if not aapt:
-            print('REVIEW: aapt2 unavailable. Only pinned inputs checked here. Soong still requires aapt2.')
+    verify_blueprint(blueprint, names)
+    verify_payload([ROOT / 'config/stock-files.json'] + [inputs / r['local'] for r in core], aapt)
+    if not aapt:
+        print('REVIEW: aapt2 unavailable. Only pinned inputs checked here. Soong still requires aapt2.')
     if 'reference/' in blueprint or 'preprocessed: true' not in blueprint:
         errors.append('Review Soong inputs and signature preservation')
     for r in core:
-        path = ROOT / r['local']
+        path = inputs / r['local']
         if path.suffix == '.apk':
             with zipfile.ZipFile(path) as z:
                 if z.testzip() is not None:
@@ -126,8 +119,9 @@ def declaration_conflicts(root, built, errors):
             errors.append(f'{kind} ownership mismatch: expected {int(built)}, found {paths}')
 
 
-def target(root, built, core, dep, errors, aapt, core_only=False, private_snpe=False):
-    from native import snpe_missing
+def target(root, built, core, dep, errors, aapt, core_only=False, private_snpe=False, inputs=ROOT):
+    from native import snpe_missing, APK
+    apk = inputs / APK.relative_to(ROOT)
     system = properties(root / 'system/build.prop')
     vendor = properties(root / 'vendor/build.prop')
     if not vendor:
@@ -191,12 +185,12 @@ def target(root, built, core, dep, errors, aapt, core_only=False, private_snpe=F
             errors.append('Public vendor SNPE may shadow the private provider. Review the namespace.')
         if built:
             verified(root / PRIVATE)
-            if snpe_missing(root / PRIVATE):
+            if snpe_missing(root / PRIVATE, apk):
                 errors.append('Private SNPE has unresolved wrapper symbols')
     elif not snpe.is_file():
         limits.append('libSNPE.so missing from vendor/lib64')
     else:
-        missing = snpe_missing(snpe)
+        missing = snpe_missing(snpe, apk)
         if missing:
             limits.append(f'libSNPE.so lacks {len(missing)} zdl symbols required by libqc-snpe.so')
     if not private_snpe and 'libSNPE.so' not in exposed:
@@ -213,7 +207,7 @@ def target(root, built, core, dep, errors, aapt, core_only=False, private_snpe=F
         print('REVIEW: no explicit auxiliary-camera package entry. Test wide and macro.')
     declaration_conflicts(root, built, errors)
     if built:
-        verify(root, core, errors, built=True)
+        verify(root, core, errors, built=True, inputs=inputs)
         if not (root / COMPONENTS).is_file() or digest(root / COMPONENTS) != digest(ROOT / 'config' / Path(COMPONENTS).name):
             errors.append('Missing or changed product single-display configuration')
     else:
@@ -253,21 +247,24 @@ def main():
     if args.private_snpe:
         if args.core_only:
             parser.error('--private-snpe cannot be combined with --core-only')
-        from snpe import check_prepared
-        check_prepared()
+        check_prepared(ROOT)
     if args.core_only and not (args.baseline or args.built):
         parser.error('--core-only requires --baseline or --built')
     rows, dep = manifest('stock-files.json'), manifest('dependencies.json')
     core = [r for r in rows if r['include_in_build']]
     errors = []
-    verify(ROOT, rows if args.references else core, errors)
-    if not errors:
-        check_local(core, dep, errors, args.aapt2)
-    if not errors and (args.baseline or args.built):
-        required = {r['path'].lstrip('/') for r in core} | {COMPONENTS}
-        with staged_product(args.baseline or args.built, required, args.scratch,
-                            bool(args.built and args.private_snpe)) as staged:
-            target(staged, bool(args.built), core, dep, errors, args.aapt2, args.core_only, args.private_snpe)
+    with build_inputs(args.scratch) as inputs:
+        verify(inputs, core, errors)
+        if args.references:
+            verify(ROOT, [r for r in rows if not r['include_in_build']], errors)
+        if not errors:
+            check_local(core, dep, errors, args.aapt2, inputs)
+        if not errors and (args.baseline or args.built):
+            required = {r['path'].lstrip('/') for r in core} | {COMPONENTS}
+            with staged_product(args.baseline or args.built, required, args.scratch,
+                                bool(args.built and args.private_snpe)) as staged:
+                target(staged, bool(args.built), core, dep, errors, args.aapt2,
+                       args.core_only, args.private_snpe, inputs)
     if errors:
         raise SystemExit('\n'.join('ERROR: ' + e for e in errors))
     print(f"OK: {len(core)} build inputs, {len(dep['jni'])} packaged libraries.")

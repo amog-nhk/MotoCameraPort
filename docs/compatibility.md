@@ -4,6 +4,12 @@
 
 ## Platform checks
 
+### Automatic build inputs
+
+GNU Make selected the camera with only the private TAR present. Running the generation tool directly with the declared globs, Android SDK `aapt2` and the real TAR reproduced all six pinned hashes. Loose inputs reproduced the same six hashes. The Blueprint formatter accepted the module definitions. The 25 source tests cover the two input modes, conflicting or missing files, generated output references and manifest rejection.
+
+With the TAR present, the baseline and integrated staging fixtures passed their expected positive and negative cases. Both LineageOS patch variants passed dry runs. The separate SNPE provider passed pinned preparation and the full 44-symbol and 291-import comparison. These are host and fixture tests. Full Soong execution, a real integrated image and on-device processing remain unverified.
+
 ### Input recovery checks on 25 December 2026
 
 A clean checkout reproduced the missing roadstr feature XML error. Restoring the private TAR verified all six files and GNU Make selected MotCamera5. The full RETIN ZIP reproduced all 74 stock hashes. The APK certificate, 44 JNI libraries, alignment checks and the four platform checks below passed again. Both generated LineageOS patches passed a dry run on the pinned checkout.
