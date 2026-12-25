@@ -1,13 +1,12 @@
-"""Extract only reviewed files from the exact XT2601-4 RETIN archive."""
+"""Prepare MotoCameraPort from the XT2601-4 RETIN firmware ZIP or a private six-file TAR."""
 import argparse
 import hashlib
 import json
 import stat
+import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
-
-from firmware import Ero, layout, sparse
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,24 +15,76 @@ def config(name):
     return json.loads((ROOT / 'config' / name).read_text(encoding='utf8'))
 
 
-def materialize(record, raw):
+def destination(record):
+    target = ROOT / record['local']
+    if (not target.is_relative_to(ROOT) or target == ROOT
+            or target.relative_to(ROOT).parts[0] not in ('proprietary', 'reference')
+            or target.resolve() != target or target.is_symlink()):
+        raise ValueError('Unexpected destination for ' + record['local'])
+    return target
+
+
+def check_inputs(records, allow_missing=False):
+    errors = []
+    for row in records:
+        path = destination(row)
+        if not path.exists():
+            if not allow_missing:
+                errors.append('Missing ' + row['local'])
+            continue
+        if not path.is_file() or path.stat().st_size != row['size']:
+            errors.append('Unexpected file or size at ' + row['local'])
+            continue
+        with path.open('rb') as src:
+            if hashlib.file_digest(src, 'sha256').hexdigest() != row['sha256']:
+                errors.append('Wrong SHA-256 for ' + row['local'])
+    if errors:
+        raise ValueError('\n'.join(errors) + '\nIf any files conflict, move them aside. Run '
+                         'python3 vendor/motorola/motocamera/scripts/extract.py ARCHIVE from the ROM root.')
+
+
+def validate(record, raw):
     if len(raw) != record['size'] or hashlib.sha256(raw).hexdigest() != record['sha256']:
-        raise ValueError('Extracted bytes do not match ' + record['path'])
-    target = (ROOT / record['local']).resolve()
-    if not target.is_relative_to(ROOT) or target.relative_to(ROOT).parts[0] not in ('proprietary', 'reference'):
-        raise ValueError('Unexpected destination')
+        raise ValueError('Size or SHA-256 mismatch for ' + record['path'])
+
+
+def materialize(record, raw):
+    validate(record, raw)
+    target = destination(record)
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
-        if target.read_bytes() != raw:
-            raise FileExistsError(f'Refusing to replace a different file at {target}')
+        check_inputs([record])
     else:
         with target.open('xb') as sink:
             sink.write(raw)
 
 
+def restore_tar(path, records):
+    # Validate the entire set before writing. Never unpack member paths or metadata.
+    expected = {r['local']: r for r in records}
+    data = {}
+    with tarfile.open(path, 'r:') as archive:
+        for member in archive:
+            row = expected.get(member.name)
+            if (not row or member.name in data or not member.isfile() or member.issparse()
+                    or member.size != row['size']):
+                raise ValueError('Unexpected, duplicate or invalid TAR entry: ' + member.name)
+            with archive.extractfile(member) as src:
+                raw = src.read()
+            validate(row, raw)
+            data[member.name] = raw
+    if expected.keys() != data.keys():
+        raise ValueError('Incomplete TAR, missing ' + ', '.join(sorted(expected.keys() - data.keys())))
+    check_inputs(records, allow_missing=True)
+    for name, row in expected.items():
+        materialize(row, data[name])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('archive', type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('archive', type=Path, nargs='?', help='Original firmware ZIP or private .tar')
+    mode.add_argument('--check', action='store_true', help='Check local files without extracting')
     parser.add_argument('--references', action='store_true', help='Also extract analysis-only stock files')
     parser.add_argument('--scratch', type=Path, help='Existing temporary directory with 23 GiB free')
     args = parser.parse_args()
@@ -41,6 +92,20 @@ def main():
         raise SystemExit('Run without Python optimization so format checks stay active.')
     info = config('firmware.json')
     records = [r for r in config('stock-files.json') if r['include_in_build'] or args.references]
+    if args.check:
+        check_inputs(records)
+        print(f'OK: {len(records)} local files verified.')
+        return
+    if args.archive.suffix.lower() == '.tar':
+        if args.references:
+            parser.error('--references requires the full firmware ZIP')
+        restore_tar(args.archive, records)
+        print(f'OK: {len(records)} build inputs verified and restored.')
+        return
+    try:
+        from firmware import Ero, layout, sparse
+    except ModuleNotFoundError as exc:
+        raise SystemExit(f'{exc}. Install scripts/requirements.txt for firmware extraction.')
     print('Checking input SHA-256...', flush=True)
     with args.archive.open('rb') as src:
         if hashlib.file_digest(src, 'sha256').hexdigest() != info['zip_sha256']:
@@ -71,4 +136,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile) as exc:
+        raise SystemExit(f'MotoCameraPort: {exc}')

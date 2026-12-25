@@ -5,6 +5,9 @@
 __pycache__/
 *.py[cod]
 *.zip
+*.tar
+*.tar.*
+*.tgz
 *.apk
 *.odex
 *.vdex

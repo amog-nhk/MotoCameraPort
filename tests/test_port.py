@@ -150,10 +150,6 @@ class PortTests(unittest.TestCase):
         port = self.tmp / 'vendor/motorola/motocamera'
         port.mkdir(parents=True)
         shutil.copyfile(ROOT / 'motocamera.mk', port / 'motocamera.mk')
-        for name in (ROOT / 'proprietary-files.txt').read_text().splitlines():
-            path = port / 'proprietary' / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.touch()
         (self.tmp / 'Makefile').write_text(
             'PRODUCT_PACKAGES := ExistingCamera\n'
             'include vendor/motorola/motocamera/motocamera.mk\n'
@@ -164,6 +160,16 @@ class PortTests(unittest.TestCase):
             return subprocess.run([shutil.which('make'), '-rR', '-f', 'Makefile', 'test',
                                    'PRODUCT_DEVICE=' + device, 'PLATFORM_SDK_VERSION=' + str(sdk)],
                                   cwd=self.tmp, capture_output=True, text=True)
+        missing = [port / 'proprietary' / name
+                   for name in (ROOT / 'proprietary-files.txt').read_text().splitlines()]
+        result = run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('missing 6 input', result.stderr)
+        self.assertIn('vendor/motorola/motocamera/scripts/extract.py', result.stderr)
+        for item in missing:
+            self.assertIn(item.name, result.stderr)
+            item.parent.mkdir(parents=True, exist_ok=True)
+            item.touch()
         valid = run()
         self.assertEqual(valid.returncode, 0, valid.stderr)
         self.assertIn('MC_NAMESPACES=vendor/motorola/motocamera', valid.stdout)
@@ -183,8 +189,12 @@ class PortTests(unittest.TestCase):
         self.assertIn('roadstr_motocamera_snpe roadstr_motocamera_snpe_link', enabled.stdout)
         self.assertNotEqual(run('other').returncode, 0)
         self.assertNotEqual(run(sdk=36).returncode, 0)
+        path = missing[0]
         path.unlink()
-        self.assertNotEqual(run().returncode, 0)
+        partial = run()
+        self.assertNotEqual(partial.returncode, 0)
+        self.assertIn('missing 1 input', partial.stderr)
+        self.assertIn(path.name, partial.stderr)
 
 
 if __name__ == '__main__':

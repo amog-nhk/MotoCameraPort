@@ -17,7 +17,14 @@ _roadstr_mc_files := \
     product/priv-app/MotCamera5/MotCamera5.apk \
     system/etc/permissions/com.motorola.motosignature.xml \
     system/framework/com.motorola.motosignature.jar
-$(foreach f,$(_roadstr_mc_files),$(if $(wildcard $(_roadstr_motocam)/proprietary/$(f)),,$(error MotoCameraPort missing $(f). Run scripts/extract.py with the matching archive)))
+_roadstr_mc_missing := $(strip $(foreach f,$(_roadstr_mc_files), \
+    $(if $(wildcard $(_roadstr_motocam)/proprietary/$(f)),,$(f))))
+ifneq ($(_roadstr_mc_missing),)
+  $(error MotoCameraPort missing $(words $(_roadstr_mc_missing)) input(s) under $(_roadstr_motocam)/proprietary/ \
+      [$(_roadstr_mc_missing)]. From the ROM root run python3 $(_roadstr_motocam)/scripts/extract.py ARCHIVE \
+      with your private .tar or RETIN A171WRH.35-24 ZIP. See $(_roadstr_motocam)/docs/integration.md)
+endif
+_roadstr_mc_missing :=
 PRODUCT_SOONG_NAMESPACES += vendor/motorola/motocamera
 # Explicit partition owners also cover products that trim transitive packages.
 PRODUCT_PACKAGES += \

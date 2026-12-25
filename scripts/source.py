@@ -22,7 +22,7 @@ docs/lineage-24.0-roadstr.patch docs/lineage-24.0-snpe.patch docs/snpe.md
 scripts/audit.py scripts/check.py scripts/check_lineage.py scripts/extract.py
 scripts/firmware.py scripts/native.py scripts/requirements.txt scripts/rom.py
 scripts/snpe.py scripts/source.py scripts/staged.py scripts/verify_payload.py
-scripts/verify_snpe.py tests/test_port.py tests/test_source.py
+scripts/verify_snpe.py tests/test_inputs.py tests/test_port.py tests/test_source.py
 """.split()
 SUMS = 'SHA256SUMS'
 SENSITIVE = re.compile(

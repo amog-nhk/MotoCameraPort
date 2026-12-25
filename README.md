@@ -27,7 +27,17 @@ From the Android source root, clone this project into the expected path or use t
 git clone --branch main https://github.com/amog-nhk/MotoCameraPort.git vendor/motorola/motocamera
 ```
 
-Follow the **[step-by-step integration guide](docs/integration.md)** to extract the six required files from your own matching stock archive, check the clean product and review any conflicts. The standard integration then adds one line to the roadstr product makefile.
+**Prepare the camera files before building.** A fresh checkout has no `proprietary/` directory. If Make reports a missing `com.motorola.camera5.roadstr.xml`, restore the full set of six files. From the ROM root, use your own private input TAR or follow the [firmware ZIP instructions](docs/integration.md#3-prepare-the-six-inputs).
+
+```sh
+MC=vendor/motorola/motocamera
+python3 "$MC/scripts/extract.py" /path/to/roadstr-camera-inputs-A171WRH.35-24.tar
+python3 "$MC/scripts/check.py"
+```
+
+The TAR must contain the six original files under `proprietary/`. The restore checks every path, size and SHA-256 digest. It needs Python 3.11+ and no pip packages. Keep the TAR private. Repeat preparation on every clean build host.
+
+Follow the **[step-by-step integration guide](docs/integration.md)** to check the clean product and review any conflicts. The standard integration then adds one line to the roadstr product makefile.
 
 ```make
 $(call inherit-product, vendor/motorola/motocamera/motocamera.mk)

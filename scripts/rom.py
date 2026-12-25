@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from extract import check_inputs, config
 from check_lineage import COMPONENTS, destinations
 from verify_snpe import LINK, PRIVATE
 
@@ -69,6 +70,7 @@ def main():
     args = parser.parse_args()
     try:
         diff = plan(args.product, args.list, args.private_snpe)
+        check_inputs([r for r in config('stock-files.json') if r['include_in_build']])
         if args.patch:
             with args.patch.open('x', encoding='utf8', newline='\n') as out:
                 out.write(diff)

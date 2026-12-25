@@ -4,6 +4,12 @@
 
 ## Platform checks
 
+### Input recovery checks on 25 December 2026
+
+A clean checkout reproduced the missing roadstr feature XML error. Restoring the private TAR verified all six files and GNU Make selected MotCamera5. The full RETIN ZIP reproduced all 74 stock hashes. The APK certificate, 44 JNI libraries, alignment checks and the four platform checks below passed again. Both generated LineageOS patches passed a dry run on the pinned checkout.
+
+The 20 source tests cover missing files, partial restores, wrong hashes, unsafe TAR entries, patch generation and conflicting feature declarations. The 12 local payload and staging cases and 10 optional SNPE cases passed with test fixtures. The default LineageOS comparison still reports a missing vendor SNPE declaration. No integrated Android build or phone was available for this test.
+
 ### Reverification on 19 December 2026
 
 | Local check | Result |

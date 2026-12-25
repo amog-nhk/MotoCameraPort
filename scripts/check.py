@@ -9,13 +9,12 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 from verify_payload import verify_payload
-from native import snpe_missing
-from snpe import check_prepared
 from verify_snpe import PRIVATE, verified
 from staged import staged_product
 from check_lineage import COMPONENTS
 
 ROOT = Path(__file__).resolve().parents[1]
+FEATURES = ('com.motorola.camera5', 'com.motorola.camera5.roadstr')
 CLI = 'com.motorola.camera.LaunchActionCli'
 
 
@@ -97,6 +96,7 @@ def properties(path):
 def declaration_conflicts(root, built, errors):
     # A ROM can ship conflicting registrations under unrelated filenames.
     owners = {'library': [], 'privapp-permissions': [], 'component': []}
+    owners.update({feature: [] for feature in FEATURES})
     for part in ['system', 'system_ext', 'product', 'vendor', 'odm']:
         for folder in ('permissions', 'sysconfig'):
             for path in (root / part / 'etc' / folder).glob('*.xml'):
@@ -105,6 +105,12 @@ def declaration_conflicts(root, built, errors):
                     continue
                 xml = ET.fromstring(text)
                 for item in xml:
+                    name = item.get('name')
+                    if name in FEATURES:
+                        if item.tag == 'feature':
+                            owners[name].append(path)
+                        elif item.tag == 'unavailable-feature':
+                            errors.append(f'{name} disabled in {path}')
                     if item.tag == 'library' and item.get('name') == 'com.motorola.motosignature':
                         owners['library'].append(path)
                     if item.get('package') != 'com.motorola.camera5':
@@ -121,6 +127,7 @@ def declaration_conflicts(root, built, errors):
 
 
 def target(root, built, core, dep, errors, aapt, core_only=False, private_snpe=False):
+    from native import snpe_missing
     system = properties(root / 'system/build.prop')
     vendor = properties(root / 'vendor/build.prop')
     if not vendor:
@@ -246,6 +253,7 @@ def main():
     if args.private_snpe:
         if args.core_only:
             parser.error('--private-snpe cannot be combined with --core-only')
+        from snpe import check_prepared
         check_prepared()
     if args.core_only and not (args.baseline or args.built):
         parser.error('--core-only requires --baseline or --built')
@@ -275,5 +283,7 @@ def main():
 if __name__ == '__main__':
     try:
         main()
+    except ModuleNotFoundError as exc:
+        raise SystemExit(f'{exc}. Install scripts/requirements.txt for staged and SNPE checks.')
     except (OSError, KeyError, ValueError, ET.ParseError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         raise SystemExit(f'ERROR: {exc}')

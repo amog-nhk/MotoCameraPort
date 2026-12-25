@@ -6,7 +6,7 @@ This guide is for ROM builders working on **Motorola Edge 70 India, XT2601-4**. 
 
 ## 1. Prepare a baseline
 
-Use a Linux build environment with a synced ROM tree, a working roadstr product, matching vendor files, Git, GNU Make, Python 3.11+ with venv and Android SDK Build Tools. Put `aapt2` on PATH. Allow at least 23 GiB of additional temporary space for extraction.
+Use a Linux build environment with a synced ROM tree, a working roadstr product, matching vendor files, Git, GNU Make, Python 3.11+ with venv and Android SDK Build Tools. Put `aapt2` on PATH. Allow at least 23 GiB of additional temporary space when extracting the full firmware ZIP.
 
 Before adding this repository, build the unmodified product. Save its **target-files ZIP** outside the build output tree. A staged product directory also works if it stays unchanged. The checker needs expanded SYSTEM, PRODUCT and VENDOR files. A flashable OTA or a ZIP containing only images is insufficient.
 
@@ -40,25 +40,60 @@ For repeatable builds, pin the project revision to a commit you have reviewed.
 git clone --branch main https://github.com/amog-nhk/MotoCameraPort.git vendor/motorola/motocamera
 ```
 
-## 3. Extract the six inputs
+## 3. Prepare the six inputs
 
-Use your own authorized RETIN archive for build `A171WRH.35-24`. The [firmware record](../config/firmware.json) pins the complete file digest. Set `FIRMWARE` to the path of the original ZIP and `BASELINE` to the saved clean output. Use absolute paths. Run these commands in the same shell.
+A sync or clone supplies source code only. Before inheriting the product or running `lunch`, restore **all six** files listed in [proprietary-files.txt](../proprietary-files.txt). A missing `com.motorola.camera5.roadstr.xml` usually means this step was skipped in the current checkout. Creating empty files or deleting the Make check will fail the Soong integrity checks.
+
+Choose one authorized input from the XT2601-4 RETIN build `A171WRH.35-24`.
+
+- **Original firmware ZIP**. Set `ARCHIVE` to the original ZIP. The [firmware record](../config/firmware.json) pins its SHA-256 digest. This path requires the Python dependencies below.
+- **Private TAR**. Set `ARCHIVE` to an uncompressed `.tar` containing just the six regular files at their `proprietary/product/...` and `proprietary/system/...` paths. The extractor verifies every entry against the [stock manifest](../config/stock-files.json) before writing. It rejects extra entries, links, duplicates, altered bytes and incomplete sets. Only the ZIP can supply analysis references.
+
+Set `BASELINE` to your saved clean roadstr target-files ZIP or directory. Use absolute paths and run the commands in the same shell.
 
 ```sh
 MC=vendor/motorola/motocamera
-: "${FIRMWARE:?Set FIRMWARE to the original XT2601-4 ZIP}"
+: "${ARCHIVE:?Set ARCHIVE to the original firmware ZIP or private input TAR}"
 : "${BASELINE:?Set BASELINE to the clean roadstr target-files ZIP or directory}"
 command -v aapt2
 python3 -m venv "$MC/.venv"
 PY="$MC/.venv/bin/python"
 "$PY" -m pip install -r "$MC/scripts/requirements.txt"
 "$PY" "$MC/scripts/source.py"
-"$PY" "$MC/scripts/extract.py" "$FIRMWARE"
+"$PY" "$MC/scripts/extract.py" "$ARCHIVE"
 "$PY" "$MC/scripts/check.py"
 "$PY" "$MC/scripts/audit.py"
 ```
 
-Expect six build inputs and 44 packaged ARM64 libraries. Add `--references` to both extraction and checking for all 74 reviewed files. Use `--scratch` with an existing directory on a larger volume if needed. The extractor rejects a different archive or conflicting output. Keep all of `proprietary/` and `reference/` local.
+Expect six build inputs and 44 packaged ARM64 libraries. For the firmware ZIP, add `--references` to both extraction and checking for all 74 reviewed files. Use `--scratch` with an existing directory on a larger volume if needed. The extractor rejects a different archive or conflicting output. Keep all of `proprietary/` and `reference/` local.
+
+### Recover a clean or partially populated checkout
+
+If your product already inherits `motocamera.mk`, restore from the Android source root and retry your original build. Leave the inheritance line in place. With a private TAR, the following commands work with Python 3.11+ before you install any pip packages. Use `aapt2` on PATH for the manifest check.
+
+```sh
+MC=vendor/motorola/motocamera
+python3 "$MC/scripts/extract.py" /path/to/roadstr-camera-inputs-A171WRH.35-24.tar
+python3 "$MC/scripts/check.py"
+```
+
+To diagnose without writing, run `python3 "$MC/scripts/extract.py" --check`. Move conflicting files aside after inspection. A repeat restore leaves matching files intact. The patch generator also verifies all six inputs before writing a patch. The staged checks report duplicate camera feature declarations and any `unavailable-feature` rules for these features.
+
+To reuse your own verified extraction on another private build host, choose a new archive path outside the source tree. From the ROM root, run the following in Bash. Keep the archive out of Git, shared caches and CI artifacts.
+
+```sh
+MC=vendor/motorola/motocamera
+(
+  set -e
+  umask 077
+  cd "$MC"
+  python3 scripts/extract.py --check
+  mapfile -t inputs < proprietary-files.txt
+  output="$HOME/roadstr-camera-inputs-A171WRH.35-24.tar"
+  set -C
+  tar -cf - -- "${inputs[@]/#/proprietary/}" > "$output"
+)
+```
 
 ## 4. Choose the validation mode
 
